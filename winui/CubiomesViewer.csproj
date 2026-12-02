@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>CubiomesViewer.WinUI</RootNamespace>
+    <AssemblyName>CubiomesViewer</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Profiles\tests\**;tests\**</DefaultItemExcludes>
+    <NativeBuildDir>$(MSBuildProjectDirectory)\obj\native-x64-$(Configuration)</NativeBuildDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.5.1" />
+    <Content Include="Profiles\examples\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Profiles\README.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Profiles\tools\export_biome_table.py" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\LICENSE" Link="licenses\viewer.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\cubiomes\LICENSE" Link="licenses\cubiomes.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(NativeBuildDir)\CubiomesNative.dll" Link="CubiomesNative.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="BuildCubiomes" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Exec Command="cmake -S &quot;$(MSBuildProjectDirectory)\native&quot; -B &quot;$(NativeBuildDir)&quot; -G Ninja -DCMAKE_C_COMPILER=gcc -DCMAKE_BUILD_TYPE=Release" />
+    <Exec Command="cmake --build &quot;$(NativeBuildDir)&quot;" />
+  </Target>
+  <Target Name="PublishXamlResources" BeforeTargets="ComputeFilesToPublish" DependsOnTargets="Build">
+    <ItemGroup>
+      <_ViewerXaml Include="$(TargetDir)**\*.xbf" />
+      <ResolvedFileToPublish Include="$(TargetDir)$(AssemblyName).pri">
+        <RelativePath>$(AssemblyName).pri</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+      <ResolvedFileToPublish Include="@(_ViewerXaml)">
+        <RelativePath>%(_ViewerXaml.RecursiveDir)%(_ViewerXaml.Filename)%(_ViewerXaml.Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+</Project>

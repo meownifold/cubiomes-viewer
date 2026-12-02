@@ -4,6 +4,7 @@
 #include "formsearchcontrol.h"
 #include "message.h"
 #include "seedtables.h"
+#include "viewercuda.h"
 
 #include "cubiomes/quadbase.h"
 #include "cubiomes/util.h"
@@ -468,10 +469,9 @@ void SearchMaster::preSearch()
             prog = idx;
         }
         else
-        {   // slist should not be empty for a meaningful list search
-            scnt = smax = ~(uint64_t)0;
-            prog = seed = sstart;
-            idx = 0;
+        {
+            scnt = prog = idx = 0;
+            isdone = true;
         }
     }
 
@@ -568,11 +568,76 @@ void SearchMaster::preSearch()
     }
 }
 
+void SearchMaster::configureCudaList()
+{
+    cudaList = {};
+    cudaListFailed = false;
+    if (searchtype != SEARCH_LIST || slist.empty() || slist.size() - idx < 1024)
+        return;
+    if (!viewerCudaEnabled())
+        return;
+
+    // A Lua check may keep state between calls, including calls on rejected seeds.
+    for (const Condition& c : condtree.condvec)
+        if (c.type == F_LUA)
+            return;
+
+    // Only direct children of the root are mandatory at the world origin.
+    // Estimate placements per required match to pick one selective rectangle.
+    double best = 1.0;
+    for (int id : condtree.references[0])
+    {
+        const Condition& c = condtree.condvec[id];
+        const FilterInfo& info = g_filterinfo.list[c.type];
+        if (info.cat != CAT_STRUCT || info.stype <= 0 || c.count <= 0 ||
+                !cudaSupportsStructure(info.stype, mc))
+            continue;
+        StructureConfig sc;
+        if (!getStructureConfig_override(info.stype, mc, &sc) || sc.regionSize <= 0)
+            continue;
+
+        // For radial conditions the rectangle encloses the circle. The CPU
+        // checks the exact radius, skipref, biomes, variants and child branches.
+        int x1 = c.rmax > 0 ? 1 - c.rmax : c.x1;
+        int z1 = c.rmax > 0 ? 1 - c.rmax : c.z1;
+        int x2 = c.rmax > 0 ? c.rmax - 1 : c.x2;
+        int z2 = c.rmax > 0 ? c.rmax - 1 : c.z2;
+        if (x2 < x1 || z2 < z1)
+            continue;
+        int spacing = sc.regionSize * 16;
+        int64_t cols = 1 + floordiv(x2, spacing) - floordiv(x1, spacing);
+        int64_t rows = 1 + floordiv(z2, spacing) - floordiv(z1, spacing);
+        if (cols * rows > 64)
+            continue;
+        double area = (double(x2) - x1 + 1) * (double(z2) - z1 + 1);
+        double score = area / (double(spacing) * spacing * c.count);
+        if (info.stype == Treasure)
+            score *= 0.01; // only one percent of chunk positions get an attempt
+        if (score >= best)
+            continue;
+        best = score;
+        cudaList.config = sc;
+        cudaList.x1 = x1;
+        cudaList.z1 = z1;
+        cudaList.x2 = x2;
+        cudaList.z2 = z2;
+        cudaList.minCount = c.count;
+    }
+    if (cudaList.minCount)
+    {
+        // Leave enough batches to share CPU verification across search workers.
+        uint64_t perThread = (slist.size() - idx) / std::max(1, threadcnt);
+        cudaList.batchSize = int(std::min<uint64_t>(8192, std::max<uint64_t>(256, perThread / 4)));
+        itemsize = cudaList.batchSize;
+    }
+}
+
 void SearchMaster::startSearch()
 {
     stopSearch();
     stop = false;
     preSearch();
+    configureCudaList();
 
     if (stop)
     {
@@ -613,6 +678,28 @@ void SearchMaster::stopSearch()
     stop = true;
     if (workers.empty())
         return;
+
+    if (cudaList.batchSize)
+    {
+        // A driver call can still be using the list after the user presses
+        // Stop. Join these workers before this master can replace the list.
+        std::vector<SearchWorker*> stopping;
+        stopping.swap(workers);
+        uint64_t resume = slist.size();
+        for (SearchWorker *worker : stopping)
+        {
+            while (!worker->wait(10))
+            {
+                // Wake workers waiting for their blocking result signal.
+                QCoreApplication::sendPostedEvents(this, QEvent::MetaCall);
+            }
+            resume = std::min(resume, worker->nextListIndex.load(std::memory_order_relaxed));
+            delete worker;
+        }
+        idx = std::min(idx, resume);
+        emit searchFinish(false);
+        return;
+    }
 
     long stop_ms = 1000;
     QElapsedTimer timer;
@@ -673,17 +760,28 @@ bool SearchMaster::getProgress(QString *status, uint64_t *prog, uint64_t *end, u
     *min = *avg = *max = nan("");
 
     bool valid = false;
-    for (SearchWorker *worker: workers)
+    if (cudaList.batchSize)
     {
-        if (worker->prog < *prog)
+        *prog = std::min<uint64_t>(idx, slist.size());
+        for (SearchWorker *worker : workers)
+            *prog = std::min(*prog, worker->nextListIndex.load(std::memory_order_relaxed));
+        *seed = slist[std::min<uint64_t>(*prog, slist.size() - 1)];
+        valid = true;
+    }
+    else
+    {
+        for (SearchWorker *worker: workers)
         {
-            *prog = worker->prog;
-            *seed = worker->seed;
-            valid = true;
+            if (worker->prog < *prog)
+            {
+                *prog = worker->prog;
+                *seed = worker->seed;
+                valid = true;
+            }
         }
     }
 
-    if (isdone)
+    if (isdone && !cudaList.batchSize)
     {
         *prog = this->scnt;
     }
@@ -761,6 +859,8 @@ bool SearchMaster::getProgress(QString *status, uint64_t *prog, uint64_t *end, u
         .arg(getAbbrNum(*max), -8)
         .arg(itemsize, -3)
         .arg(eta);
+    if (cudaList.batchSize)
+        *status += cudaListFailed ? tr(" (CPU fallback)") : tr(" (CUDA structure prefilter)");
 
     return valid;
 }
@@ -775,7 +875,7 @@ bool SearchMaster::requestItem(SearchWorker *item)
     // check if we should adjust the item size
     uint64_t nsec = itemtimer.nsecsElapsed();
     count++;
-    if (nsec > 0.1e9)
+    if (nsec > 0.1e9 && (!cudaList.batchSize || cudaListFailed))
     {
         if (count < 1e2 && itemsize > 1)
             itemsize /= 2;
@@ -795,6 +895,8 @@ bool SearchMaster::requestItem(SearchWorker *item)
 
     if (searchtype == SEARCH_LIST)
     {
+        if (cudaList.batchSize)
+            item->nextListIndex.store(idx, std::memory_order_relaxed);
         if (idx + itemsize > scnt)
             item->scnt = scnt - idx;
         idx += itemsize;
@@ -920,6 +1022,7 @@ SearchWorker::SearchWorker(SearchMaster *master)
 {
     this->slist         = master->slist.empty() ? NULL : master->slist.data();
     this->len           = master->slist.size();
+    this->nextListIndex = this->len;
 
     this->prog          = master->prog;
     this->idx           = master->idx;
@@ -948,12 +1051,27 @@ void SearchWorker::run()
     switch (master->searchtype)
     {
     case SEARCH_LIST:
+    {
+        std::vector<unsigned char> mask;
         while (!*env.stop && getNextItem())
-        {   // seed = slist[..]
-            uint64_t ie = idx+scnt < len ? idx+scnt : len;
-            for (uint64_t i = idx; i < ie; i++)
+        {
+            const auto& filter = master->cudaList;
+            bool haveMask = false;
+            if (filter.batchSize && !master->cudaListFailed)
             {
-                seed = slist[i];
+                mask.resize(scnt);
+                haveMask = cudaStructureSeedMask(slist + idx, scnt, filter.config,
+                    filter.x1, filter.z1, filter.x2, filter.z2, filter.minCount, mask.data());
+                if (!haveMask)
+                    master->cudaListFailed = true;
+            }
+            for (int i = 0; i < scnt && !*env.stop; i++)
+            {
+                if (filter.batchSize)
+                    nextListIndex.store(idx + i, std::memory_order_relaxed);
+                if (haveMask && !mask[i])
+                    continue;
+                seed = slist[idx + i];
                 env.setSeed(seed);
                 if (testTreeAt(origin, &env, PASS_FULL_64, nullptr) == COND_OK)
                 {
@@ -961,10 +1079,11 @@ void SearchWorker::run()
                         emit result(seed);
                 }
             }
-            //if (ie == len) // done
-            //   break;
+            if (filter.batchSize && !*env.stop)
+                nextListIndex.store(len, std::memory_order_relaxed);
         }
         break;
+    }
 
     case SEARCH_48ONLY:
         while (!*env.stop && getNextItem())

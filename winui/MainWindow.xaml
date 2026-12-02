@@ -1,0 +1,123 @@
+<Window
+    x:Class="CubiomesViewer.WinUI.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:CubiomesViewer.WinUI"
+    xmlns:profiles="using:CubiomesViewer.WinUI.Profiles"
+    Title="Cubiomes Viewer · 种子地图">
+    <Grid x:Name="Layout" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+          Loaded="WindowLoaded" SizeChanged="LayoutSizeChanged">
+        <Grid.Resources>
+            <DataTemplate x:Key="VersionItem" x:DataType="profiles:VersionProfile">
+                <TextBlock Text="{x:Bind DisplayName}" />
+            </DataTemplate>
+            <DataTemplate x:Key="MapItem" x:DataType="local:MapChoice">
+                <TextBlock Text="{x:Bind Name}" />
+            </DataTemplate>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <CommandBar DefaultLabelPosition="Right" HorizontalContentAlignment="Stretch">
+            <CommandBar.Content>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="12" Margin="8,0,0,0">
+                    <Button Click="TogglePane" ToolTipService.ToolTip="显示或收起地图设置" AutomationProperties.Name="地图设置">
+                        <FontIcon Glyph="&#xE700;" FontSize="16" />
+                    </Button>
+                    <TextBlock Text="种子地图" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" />
+                </StackPanel>
+            </CommandBar.Content>
+            <AppBarButton x:Name="AnalysisButton" Label="分析与搜索" Icon="Find" IsEnabled="False" Click="OpenAnalysis" />
+            <AppBarButton Label="搜索会话" Icon="OpenFile" Click="OpenSessionWindow" />
+            <AppBarButton x:Name="ExportButton" Label="导出 PNG" Icon="Save" IsEnabled="False" Click="ExportMap" />
+        </CommandBar>
+        <InfoBar x:Name="Notice" Grid.Row="1" IsOpen="False" />
+        <SplitView x:Name="Workspace" Grid.Row="2" DisplayMode="Inline" IsPaneOpen="True" OpenPaneLength="254">
+            <SplitView.Pane>
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Padding="16,16,16,24" Spacing="12">
+                        <TextBlock Text="世界" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBox x:Name="SeedInput" Header="种子" Text="0" PlaceholderText="数字或文本" KeyDown="SeedKeyDown" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="应用种子" Click="ApplySeed" Style="{StaticResource AccentButtonStyle}" />
+                            <Button Content="随机" Click="RandomizeSeed" />
+                        </StackPanel>
+                        <ComboBox x:Name="ProfileBox" Header="Minecraft Java 版" ItemTemplate="{StaticResource VersionItem}"
+                                  HorizontalAlignment="Stretch" SelectionChanged="ProfileChanged" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="加载配置…">
+                                <Button.Flyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="打开 JSON 文件…" Click="PickProfileFile" />
+                                        <MenuFlyoutItem Text="选择配置目录…" Click="PickProfileDirectory" />
+                                        <MenuFlyoutItem Text="使用默认配置目录" Click="UseDefaultDirectory" />
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+                            <Button Content="重载" Click="ReloadProfiles" ToolTipService.ToolTip="重新读取版本配置" />
+                        </StackPanel>
+                        <TextBlock x:Name="ProfileDetails" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
+                        <ComboBox x:Name="DimensionBox" Header="维度" ItemTemplate="{StaticResource MapItem}"
+                                  HorizontalAlignment="Stretch" SelectionChanged="DimensionChanged" />
+                        <ComboBox x:Name="LayerBox" Header="图层" ItemTemplate="{StaticResource MapItem}"
+                                  HorizontalAlignment="Stretch" SelectionChanged="LayerChanged" />
+                        <ComboBox x:Name="StructureBox" Header="显示结构" ItemTemplate="{StaticResource MapItem}"
+                                  HorizontalAlignment="Stretch" SelectionChanged="StructureChanged" />
+                        <TextBlock Text="定位" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,8,0,0" />
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="XInput" Header="X" Text="0" KeyDown="PositionKeyDown" />
+                            <TextBox x:Name="ZInput" Header="Z" Grid.Column="1" Text="0" KeyDown="PositionKeyDown" />
+                        </Grid>
+                        <TextBox x:Name="YInput" Header="采样高度 Y" Text="64" KeyDown="PositionKeyDown" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="前往坐标" Click="GoToPosition" />
+                            <Button Content="原点" Click="GoToOrigin" />
+                        </StackPanel>
+                        <TextBlock Text="拖动平移，滚轮缩放。单击地图查看该点的采样值。" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </SplitView.Pane>
+            <Grid x:Name="MapArea" Background="#232823" SizeChanged="MapSizeChanged">
+                <Border x:Name="Viewport" Background="Transparent" PointerPressed="MapPressed"
+                        PointerMoved="MapMoved" PointerReleased="MapReleased" PointerCanceled="MapCancelled"
+                        PointerCaptureLost="MapCaptureLost" PointerWheelChanged="MapWheel">
+                    <Grid IsHitTestVisible="False">
+                        <Grid x:Name="MapSurface">
+                            <Grid.RenderTransform><TranslateTransform x:Name="MapTranslation" /></Grid.RenderTransform>
+                            <Image x:Name="MapImage" Stretch="Fill" />
+                            <Canvas x:Name="StructureOverlay" />
+                        </Grid>
+                        <Grid Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Rectangle Width="14" Height="3" Fill="#A0000000" />
+                            <Rectangle Width="3" Height="14" Fill="#A0000000" />
+                            <Rectangle Width="12" Height="1" Fill="White" />
+                            <Rectangle Width="1" Height="12" Fill="White" />
+                        </Grid>
+                    </Grid>
+                </Border>
+                <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12"
+                        Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" Padding="4" CornerRadius="6">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <Button x:Name="ZoomOutButton" Content="−" Click="ZoomOut" AutomationProperties.Name="缩小" ToolTipService.ToolTip="缩小" />
+                        <Button x:Name="ZoomInButton" Content="+" Click="ZoomIn" AutomationProperties.Name="放大" ToolTipService.ToolTip="放大" />
+                    </StackPanel>
+                </Border>
+                <ProgressBar x:Name="RenderProgress" IsIndeterminate="True" Visibility="Collapsed" VerticalAlignment="Top" />
+                <Border x:Name="PointPanel" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="12" Padding="10,5"
+                        Background="#CE202020" CornerRadius="4" Visibility="Collapsed" IsHitTestVisible="False">
+                    <TextBlock x:Name="PointStatus" Foreground="White" TextWrapping="Wrap" />
+                </Border>
+            </Grid>
+        </SplitView>
+        <StackPanel Grid.Row="3" Padding="16,6" Spacing="2">
+            <TextBlock x:Name="MapStatus" Text="正在加载版本配置…" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+    </Grid>
+</Window>

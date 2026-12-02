@@ -38,6 +38,7 @@ public:
     bool set(QWidget *widget, const Session& s);
 
     void preSearch();
+    void configureCudaList();
 
     void startSearch();
     void stopSearch();
@@ -93,6 +94,13 @@ public:
     uint64_t                    smin;
     uint64_t                    smax;
     bool                        isdone;
+
+    struct {
+        int batchSize = 0;
+        StructureConfig config = {};
+        int x1 = 0, z1 = 0, x2 = 0, z2 = 0, minCount = 0;
+    } cudaList;
+    std::atomic_bool            cudaListFailed{false};
 };
 
 
@@ -121,6 +129,7 @@ public:
     uint64_t            sstart;     // starting seed
     int                 scnt;       // number of seeds to process in this item
     uint64_t            seed;       // (out) current seed while processing
+    std::atomic<uint64_t> nextListIndex; // first unfinished entry in a CUDA batch
     // the end seed is the highest unsigned seed value in the search space
     // (or the last entry in the seed list)
 

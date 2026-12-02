@@ -1,0 +1,39 @@
+<ContentDialog
+    x:Class="CubiomesViewer.WinUI.AnalysisDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="分析与搜索" PrimaryButtonText="在地图中查看" CloseButtonText="关闭"
+    IsPrimaryButtonEnabled="False" Loaded="StartAnalysis" Closed="StopWork">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="10" MinWidth="300" MaxWidth="560">
+            <TextBlock x:Name="MapSummary" TextWrapping="Wrap" />
+            <ComboBox x:Name="Mode" Header="工具" HorizontalAlignment="Stretch" SelectedIndex="0" SelectionChanged="ModeChanged">
+                <x:String>生物群系统计</x:String>
+                <x:String>在当前视野查找生物群系</x:String>
+                <x:String>按指定坐标的生物群系搜索种子</x:String>
+                <x:String>列出当前视野的结构</x:String>
+            </ComboBox>
+            <ComboBox x:Name="Biome" Header="生物群系" HorizontalAlignment="Stretch" Visibility="Collapsed" />
+            <ComboBox x:Name="Structure" Header="结构类型" HorizontalAlignment="Stretch" Visibility="Collapsed" />
+            <StackPanel x:Name="SeedOptions" Spacing="8" Visibility="Collapsed">
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <TextBox x:Name="SearchX" Header="方块 X" />
+                    <TextBox x:Name="SearchZ" Header="方块 Z" Grid.Column="1" />
+                </Grid>
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <TextBox x:Name="FirstSeed" Header="起始种子" />
+                    <TextBox x:Name="SeedCount" Header="检查数量" Text="1000" Grid.Column="1" />
+                </Grid>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="RunButton" Content="计算" Click="RunClick" />
+                <Button x:Name="CancelButton" Content="停止" Click="CancelClick" Visibility="Collapsed" />
+            </StackPanel>
+            <ProgressBar x:Name="Working" IsIndeterminate="True" Visibility="Collapsed"/>
+            <TextBlock x:Name="Status" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            <ListView x:Name="Results" MaxHeight="255" SelectionChanged="SelectResult"/>
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

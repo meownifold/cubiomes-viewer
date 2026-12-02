@@ -1,6 +1,7 @@
 #define _USE_MATH_DEFINES
 #include <cmath>
 #include "search.h"
+#include "viewercuda.h"
 
 #include "config.h"
 #include "scripts.h"
@@ -8,6 +9,8 @@
 #include "util.h"
 
 #include "cubiomes/finders.h"
+#include "cubiomes/features/end_city.h"
+#include "cubiomes/features/fortress.h"
 #include "cubiomes/quadbase.h"
 
 #include <QApplication>
@@ -1278,6 +1281,7 @@ L_qm_any:
     case F_ANCIENT_CITY:
     case F_TRAILS:
     case F_CHAMBERS:
+    case F_CAMP:
 
     case F_FORTRESS:
     case F_BASTION:
@@ -1943,6 +1947,13 @@ L_qm_any:
             int h = rz2 - rz1 + 1;
             int y = (s == 0 ? cond->y : cond->y >> 2);
             Range r = {1<<s, rx1, rz1, w, h, y, 1};
+            if (viewerCudaEnabled() && finfo.dim == DIM_OVERWORLD && env->g.mc >= MC_1_18 &&
+                (s == 0 || s == 2) && int64_t(w)*h >= 4096 && !(cond->bf.flags & BF_APPROX)) {
+                env->init4Dim(DIM_OVERWORLD);
+                bool matches;
+                if (cudaCheckBiomeFilter(env->g,r,cond->bf,env->stop,matches))
+                    return matches ? COND_OK : COND_FAILED;
+            }
             valid = checkForBiomes(&env->g, NULL, r, finfo.dim, env->seed,
                 &cond->bf, (volatile char*)env->stop) > 0;
         }

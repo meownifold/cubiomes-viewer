@@ -1,6 +1,8 @@
 #include "aboutdialog.h"
 #include "headless.h"
 #include "mainwindow.h"
+#include "spawnbiomecli.h"
+#include "viewercuda.h"
 
 #include "cubiomes/util.h"
 
@@ -13,9 +15,7 @@
 extern "C"
 int getStructureConfig_override(int stype, int mc, StructureConfig *sconf)
 {
-    if unlikely(mc == INT_MAX) // to check if override is enabled in cubiomes
-        mc = 0;
-    int ok = getStructureConfig(stype, mc, sconf);
+    int ok = getStructureConfig_default(stype, mc, sconf);
     if (ok && g_extgen.saltOverride)
     {
         uint64_t salt = g_extgen.salts[stype];
@@ -27,10 +27,18 @@ int getStructureConfig_override(int stype, int mc, StructureConfig *sconf)
 
 int main(int argc, char *argv[])
 {
+    setStructureConfigProvider(getStructureConfig_override);
     initBiomeColors(g_biomeColors);
     initBiomeTypeColors(g_tempsColors);
 
     QCoreApplication::setApplicationName(APP_STRING);
+
+    for (int i=1; i<argc; ++i) {
+        if (strcmp(argv[i],"--scan-spawn-biomes") == 0) {
+            QCoreApplication app(argc,argv);
+            return runSpawnBiomeScan(app);
+        }
+    }
 
     bool version = false;
     bool nogui = false;
@@ -46,6 +54,20 @@ int main(int argc, char *argv[])
             version = true;
         else if (strcmp(argv[i], "--nogui") == 0)
             nogui = true;
+        else if (strcmp(argv[i], "--cuda") == 0)
+            setViewerCudaEnabled(true);
+        else if (strcmp(argv[i],"--cuda-fp32") == 0) {
+            setViewerMapPrecision(ClimatePrecision::Mixed);
+            setViewerCudaEnabled(true);
+        }
+        else if (strcmp(argv[i],"--cuda-checked") == 0) {
+            setViewerMapPrecision(ClimatePrecision::Checked);
+            setViewerCudaEnabled(true);
+        }
+        else if (strcmp(argv[i],"--cuda-queued") == 0) {
+            setViewerMapPrecision(ClimatePrecision::Queued);
+            setViewerCudaEnabled(true);
+        }
         else if (strcmp(argv[i], "--reset") == 0)
             clear = true;
         else if (strcmp(argv[i], "--reset-all") == 0)
@@ -70,6 +92,11 @@ int main(int argc, char *argv[])
                 "      --help                 Display this help and exit.\n"
                 "      --version              Output version information and exit.\n"
                 "      --nogui                Run in headless search mode.\n"
+                "      --cuda                 Enable CUDA for supported map and seed-list scans.\n"
+                "      --cuda-fp32            Enable CUDA and mixed precision for Overworld map tiles.\n"
+                "      --cuda-checked         Use FP32 with FP64 boundary checks for Overworld biome scans.\n"
+                "      --cuda-queued          Batch FP64 boundary checks on the GPU.\n"
+                "      --scan-spawn-biomes    Scan seeds for all biomes around spawn. Use with --help for options.\n"
                 "      --reset                Discard results and reset starting seed.\n"
                 "      --reset-all            Clear settings and remove all session data.\n"
                 "      --session=file         Open this session file.\n"

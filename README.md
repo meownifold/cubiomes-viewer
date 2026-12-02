@@ -1,11 +1,11 @@
 # Cubiomes Viewer
 
 Cubiomes Viewer provides a graphical interface for the efficient and flexible
-seed-finding utilities provided by [cubiomes](https://github.com/linussztuka2011/cubiomes)
+seed-finding utilities provided by the [cubiomes submodule](cubiomes)
 and a map viewer for the Minecraft biomes and structure generation.
 
 The tool is designed for high performance and supports Minecraft Java Edition
-main releases up to 26.2. I didn't yet add support for every sub-version of 1.21, so if you need support for a sub-version, please FIRST check if the world generation changed between the two versions next to the one you want me to add. If you checked and something related to world generation did change, please open an issue.
+main releases up to 26.3. I didn't yet add support for every sub-version of 1.21, so if you need support for a sub-version, please FIRST check if the world generation changed between the two versions next to the one you want me to add. If you checked and something related to world generation did change, please open an issue.
 
 
 ## Download
@@ -29,6 +29,19 @@ information on this issue.
 ## Build from source
 
 Build instructions can be found in the [buildguide](buildguide.md).
+
+This checkout also supports optional NVIDIA CUDA acceleration for map scans
+and seed lists. For example, `cubiomes-viewer --scan-spawn-biomes --seed 3 --cuda-queued`
+checks a 3072-block square around spawn on Java 26.3. The
+[CUDA guide](buildguide.md#overworld-precision) covers all four precision modes,
+surface height and scanning a file of seeds.
+
+### Windows · WinUI 3
+
+The [CPU-based WinUI 3 desktop viewer](winui/README.md) uses the cubiomes sources from
+this checkout. It can load version profiles at runtime, including custom
+noise parameters and climate-to-biome mappings. See the
+[JSON profile reference](winui/Profiles/README.md) for examples.
 
 
 ## Basic feature overview
@@ -102,6 +115,7 @@ The main code is under the GPLv3, see [LICENSE](LICENSE), while other
 components are released under their respective author licenses:
 
 - Biome and structure generation from cubiomes, licensed under MIT.
+- The exported CPU profile biome table retains the [cubiomes MIT notice](winui/Profiles/examples/tables/LICENSE).
 - Cross platform [Qt](https://www.qt.io/licensing) GUI toolkit, available under (L)GPLv3.
 - Dark Qt theme derived from [QDarkStyleSheet](https://github.com/ColinDuquesnoy/QDarkStyleSheet), licensed under MIT.
 - Biome colors and icons are inspired by [Amidst](https://github.com/toolbox4minecraft/amidst), licensed under GPLv3.

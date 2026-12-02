@@ -1,0 +1,32 @@
+<Window x:Class="CubiomesViewer.WinUI.SessionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cubiomes Viewer · 搜索会话">
+    <ScrollViewer Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <StackPanel Padding="24" Spacing="12" MaxWidth="840" HorizontalAlignment="Stretch">
+            <TextBlock Text="搜索会话" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="用 Qt 版搜索引擎运行已有会话。搜索条件、游戏版本和恢复进度均从会话文件读取。" TextWrapping="Wrap" />
+            <ContentControl x:Name="FileOptions" HorizontalContentAlignment="Stretch">
+                <Grid RowSpacing="10" ColumnSpacing="8">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                    <TextBox x:Name="EnginePath" Header="Qt 搜索引擎" IsReadOnly="True" PlaceholderText="选择 cubiomes-viewer.exe" />
+                    <Button Grid.Column="1" Content="选择…" Click="PickEngine" VerticalAlignment="Bottom" AutomationProperties.Name="选择搜索引擎" />
+                    <TextBox x:Name="SessionPath" Grid.Row="1" Header="会话文件" IsReadOnly="True" />
+                    <Button Grid.Row="1" Grid.Column="1" Content="打开…" Click="PickSession" VerticalAlignment="Bottom" AutomationProperties.Name="打开搜索会话" />
+                    <TextBox x:Name="ResultsPath" Grid.Row="2" Header="结果文件" IsReadOnly="True" />
+                    <Button Grid.Row="2" Grid.Column="1" Content="另存为…" Click="PickResults" VerticalAlignment="Bottom" AutomationProperties.Name="选择结果文件" />
+                </Grid>
+            </ContentControl>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="StartButton" Content="开始搜索" Click="Start" IsEnabled="False" Style="{StaticResource AccentButtonStyle}" />
+                <Button x:Name="StopButton" Content="停止并保留进度" Click="Stop" IsEnabled="False" />
+                <Button x:Name="EditButton" Content="编辑条件… (Qt)" Click="EditSession" />
+            </StackPanel>
+            <ProgressBar x:Name="Busy" IsIndeterminate="True" Visibility="Collapsed" />
+            <TextBlock x:Name="StateText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+            <TextBox x:Name="EngineLog" Header="搜索引擎输出" IsReadOnly="True" AcceptsReturn="True" Height="164"
+                     TextWrapping="Wrap" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+        </StackPanel>
+    </ScrollViewer>
+</Window>

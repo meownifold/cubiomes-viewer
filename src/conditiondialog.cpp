@@ -18,6 +18,7 @@
 #include <QScrollBar>
 #include <QSpacerItem>
 #include <QStandardPaths>
+#include <QStandardItemModel>
 #include <QTextStream>
 
 
@@ -717,10 +718,23 @@ void ConditionDialog::updateBiomeSelection()
 
     ui->labelBiomeScale->setText(tr("Sampling scale:"));
     ui->comboScale->setEnabled(false);
+    QStandardItemModel *scaleModel =
+        qobject_cast<QStandardItemModel *>(ui->comboScale->model());
+    auto setScaleEnabled = [scaleModel](int index, bool enabled) {
+        if (scaleModel && index >= 0)
+        {
+            QStandardItem *item = scaleModel->item(index);
+            if (item)
+            {
+                item->setEnabled(enabled);
+                item->setSelectable(enabled);
+            }
+        }
+    };
     for (int i = 0, n = ui->comboScale->count(); i < n; i++)
     {
         ui->comboScale->setItemText(i, QString::asprintf("1:%d", 1 << (i*2)));
-        ui->comboScale->setItemData(i, QVariant::Invalid, Qt::UserRole-1);
+        setScaleEnabled(i, true);
     }
     // ui->comboScale->setItemData(0, false, Qt::UserRole-1); // disable voronoi
 
@@ -733,7 +747,7 @@ void ConditionDialog::updateBiomeSelection()
         {   // disable 1:256 end biomes
             int idx256 = ui->comboScale->findData(QVariant::fromValue(256));
             ui->comboScale->setItemText(idx256, QString("1:256 ") + WARNING_CHAR);
-            ui->comboScale->setItemData(idx256, false, Qt::UserRole-1);
+            setScaleEnabled(idx256, false);
         }
         for (int i = 0; i < 256; i++)
             if (getDimension(i) == ft.dim)

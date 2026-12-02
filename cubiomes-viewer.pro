@@ -79,26 +79,30 @@ CONFIG(debug, debug|release): {
     CUTARGET = release
 }
 
-# compile cubiomes
+# Compile the active xpple/cubiomes fork directly. The fork no longer ships the
+# legacy makefile used by the original viewer and splits structure generation
+# across additional source files. Keeping the sources in this qmake target also
+# ensures that the Qt kit and cubiomes always use the same compiler.
 CUPATH              = $$PWD/cubiomes
+INCLUDEPATH         += $$CUPATH
+SOURCES             += \
+    $$CUPATH/noise.c \
+    $$CUPATH/biomes.c \
+    $$CUPATH/layers.c \
+    $$CUPATH/biomenoise.c \
+    $$CUPATH/generator.c \
+    $$CUPATH/finders.c \
+    $$CUPATH/quadbase.c \
+    $$CUPATH/terrainnoise.c \
+    $$CUPATH/carver.c \
+    $$CUPATH/xradv.c \
+    $$CUPATH/features/abandoned_camp.c \
+    $$CUPATH/features/end_city.c \
+    $$CUPATH/features/fortress.c \
+    $$CUPATH/features/stronghold.c \
+    src/cubiomes_util.c
 
-win32-msvc*: {
-    # On MSVC compile cubiomes directly as part of the project
-    INCLUDEPATH        += $$CUPATH
-    SOURCES            += \
-        $$CUPATH/noise.c \
-        $$CUPATH/biomes.c \
-        $$CUPATH/layers.c \
-        $$CUPATH/biomenoise.c \
-        $$CUPATH/generator.c \
-        $$CUPATH/finders.c \
-        src/cubiomes_util.c \
-        $$CUPATH/quadbase.c
-} else {
-    QMAKE_PRE_LINK      += $(MAKE) -C \"$$CUPATH\" -f makefile CC=\"$$QMAKE_CC\" CFLAGS=\"$(CFLAGS) $$QMAKE_CFLAGS\" $$CUTARGET
-    QMAKE_CLEAN         += $$CUPATH/*.o $$CUPATH/libcubiomes.a
-    LIBS                += $$CUPATH/libcubiomes.a -lm
-}
+!win32-msvc*: LIBS += -lm
 
 LUAPATH = $$PWD/lua/src
 
@@ -140,6 +144,8 @@ SOURCES += \
         src/aboutdialog.cpp \
         src/biomecolordialog.cpp \
         src/conditiondialog.cpp \
+        src/cuda_biomes.cpp \
+        src/cuda_biometree.cpp \
         src/config.cpp \
         src/configdialog.cpp \
         src/extgendialog.cpp \
@@ -158,12 +164,15 @@ SOURCES += \
         src/scripts.cpp \
         src/search.cpp \
         src/searchthread.cpp \
+        src/spawnbiomes.cpp \
+        src/spawnbiomecli.cpp \
         src/tabbiomes.cpp \
         src/tablocations.cpp \
         src/tabstructures.cpp \
         src/mainwindow.cpp \
         src/main.cpp \
         src/util.cpp \
+        src/viewercuda.cpp \
         src/widgets.cpp \
         src/world.cpp
 
@@ -205,6 +214,8 @@ HEADERS += \
         src/aboutdialog.h \
         src/biomecolordialog.h \
         src/conditiondialog.h \
+        src/cuda_biomes.h \
+        src/cuda_biometree.h \
         src/config.h \
         src/configdialog.h \
         src/extgendialog.h \
@@ -224,12 +235,15 @@ HEADERS += \
         src/scripts.h \
         src/search.h \
         src/searchthread.h \
+        src/spawnbiomes.h \
+        src/spawnbiomecli.h \
         src/seedtables.h \
         src/tabbiomes.h \
         src/tablocations.h \
         src/tabstructures.h \
         src/mainwindow.h \
         src/util.h \
+        src/viewercuda.h \
         src/widgets.h \
         src/world.h
 
@@ -280,4 +294,36 @@ with_network: {
 with_dbus: {
     QT += dbus
     DEFINES += "WITH_DBUS=1"
+}
+
+# The CUDA driver is loaded by the viewer only on request. The optional
+# device-only build produces a separate PTX module beside the executable.
+CUDA_KERNEL = $$PWD/src/viewer_scan.cu
+CUDA_HEADERS = $$PWD/src/cuda_biomes.cuh $$PWD/src/cuda_structures.cuh $$PWD/src/cuda_voronoi.cuh $$PWD/src/cuda_climate.cuh $$PWD/src/cuda_overworld.cuh $$PWD/src/cuda_checked.cuh
+DISTFILES += $$CUDA_KERNEL $$CUDA_HEADERS
+with_cuda {
+    isEmpty(NVCC): NVCC = nvcc
+    isEmpty(CUDA_ARCH): CUDA_ARCH = compute_75
+    defineReplace(cudaScanModulePath) {
+        isEmpty(DESTDIR): return(viewer-scan.ptx)
+        return($$DESTDIR/viewer-scan.ptx)
+    }
+    cuda_ptx.input = CUDA_KERNEL
+    cuda_ptx.output = ${QMAKE_FUNC_FILE_IN_cudaScanModulePath}
+    cuda_ptx.depends = $$CUDA_HEADERS
+    cuda_ptx.commands = $$shell_quote($$NVCC) --ptx --std=c++14 --fmad=false --gpu-architecture=$$CUDA_ARCH ${QMAKE_FILE_IN} -o ${QMAKE_FILE_OUT}
+    cuda_ptx.CONFIG = no_link target_predeps
+    QMAKE_EXTRA_COMPILERS += cuda_ptx
+    !isEmpty(CUDA_SM) {
+        defineReplace(cudaScanNativePath) {
+            isEmpty(DESTDIR): return(viewer-scan-sm$${CUDA_SM}.cubin)
+            return($$DESTDIR/viewer-scan-sm$${CUDA_SM}.cubin)
+        }
+        cuda_native.input = CUDA_KERNEL
+        cuda_native.output = ${QMAKE_FUNC_FILE_IN_cudaScanNativePath}
+        cuda_native.depends = $$CUDA_HEADERS
+        cuda_native.commands = $$shell_quote($$NVCC) --cubin --std=c++14 --fmad=false --gpu-architecture=sm_$$CUDA_SM ${QMAKE_FILE_IN} -o ${QMAKE_FILE_OUT}
+        cuda_native.CONFIG = no_link target_predeps
+        QMAKE_EXTRA_COMPILERS += cuda_native
+    }
 }

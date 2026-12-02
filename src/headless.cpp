@@ -230,7 +230,7 @@ void Headless::progressTimeout()
     if (width <= 24)
         return;
 
-    qreal perc = (qreal) prog / end;
+    qreal perc = end ? (qreal)prog / end : 1.0;
 
     int cols = floor(perc * (width - 4) + 1e-6);
     qint64 sec = elapsed.elapsed() / 1000;

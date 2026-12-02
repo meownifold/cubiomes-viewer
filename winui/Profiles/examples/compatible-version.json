@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "compatible-release-example",
+  "displayName": "兼容版本示例（沿用 26.2）",
+  "generatorVersion": "26.2",
+  "dimensions": ["overworld", "nether", "end"],
+  "defaultY": 64,
+  "defaultScale": 4,
+  "largeBiomes": false,
+  "enableStructures": false
+}

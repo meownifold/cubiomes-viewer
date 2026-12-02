@@ -15,6 +15,7 @@
 #include "tabstructures.h"
 #include "util.h"
 #include "world.h"
+#include "viewercuda.h"
 
 #if WITH_UPDATER
 #include "updater.h"
@@ -43,6 +44,44 @@
 #include <QDBusConnection>
 #endif
 
+
+void MainWindow::addCudaScanMenu(QMenu *menu, const std::function<void()> &refreshMap)
+{
+    QAction *cudaScan = menu->addAction(tr("Use CUDA for scans"));
+    cudaScan->setCheckable(true);
+    cudaScan->setChecked(viewerCudaEnabled());
+    QMenu *precisionMenu = menu->addMenu(tr("Overworld biome precision"));
+    precisionMenu->setEnabled(cudaScan->isChecked());
+    QActionGroup *group = new QActionGroup(precisionMenu);
+    const auto addMode = [&](ClimatePrecision mode,const QString &label) {
+        QAction *action = precisionMenu->addAction(label);
+        action->setData(int(mode));
+        action->setCheckable(true);
+        group->addAction(action);
+        action->setChecked(mode==viewerMapPrecision());
+    };
+    addMode(ClimatePrecision::Exact,tr("Exact (FP64)"));
+    addMode(ClimatePrecision::Mixed,tr("Approximate (FP32)"));
+    addMode(ClimatePrecision::Checked,tr("FP32 with FP64 boundary checks"));
+    addMode(ClimatePrecision::Queued,tr("FP32 with queued FP64 boundary checks"));
+    connect(group,&QActionGroup::triggered,menu,[refreshMap](QAction *action) {
+        auto p = static_cast<ClimatePrecision>(action->data().toInt());
+        if (p == viewerMapPrecision()) return;
+        setViewerMapPrecision(p);
+        refreshMap();
+    });
+    connect(cudaScan,&QAction::toggled,menu,[precisionMenu,refreshMap](bool enabled) {
+        setViewerCudaEnabled(enabled);
+        precisionMenu->setEnabled(enabled);
+        refreshMap();
+    });
+    connect(menu,&QMenu::aboutToShow,menu,[cudaScan]() {
+        QString label = tr("Use CUDA for scans");
+        if (cudaScan->isChecked())
+            label += " (" + QCoreApplication::translate("CudaScan",viewerCudaStatus()) + ")";
+        cudaScan->setText(label);
+    });
+}
 
 MainWindow::MainWindow(QString sessionpath, QString resultspath, QWidget *parent)
     : QMainWindow(parent)
@@ -77,6 +116,10 @@ MainWindow::MainWindow(QString sessionpath, QString resultspath, QWidget *parent
     mapView = new MapView(this);
 
     ui->setupUi(this);
+    addCudaScanMenu(ui->menuEdit,[this]() {
+        mapView->refresh();
+        mapView->update();
+    });
     resize(1600, 900);
 
     dock->setWidget(mapView);
@@ -184,6 +227,7 @@ MainWindow::MainWindow(QString sessionpath, QString resultspath, QWidget *parent
     addMapAction(D_ANCIENTCITY);
     addMapAction(D_TRAILRUINS);
     addMapAction(D_CHAMBERS);
+    addMapAction(D_CAMP);
     ui->toolBar->addSeparator();
     addMapAction(D_FORTESS);
     addMapAction(D_BASTION);
@@ -334,7 +378,7 @@ bool MainWindow::loadTranslation(QString lang)
 QAction *MainWindow::addMapAction(int opt)
 {
     QString tip = tr("Show %1").arg(mapopt2display(opt));
-    QAction *action = addMapAction(mapopt2str(opt), tip);
+    QAction *action = addMapAction(mapopt2icon(opt), tip);
     action->connect(action, &QAction::toggled, [=](bool state){ this->onActionMapToggled(opt, state); });
     saction[opt] = action;
     return action;
@@ -975,9 +1019,9 @@ void MainWindow::on_actionExtGen_triggered()
 {
     ExtGenDialog *dialog = new ExtGenDialog(this, &g_extgen);
     connect(dialog, &QDialog::accepted, [=] {
-        g_extgen = dialog->getSettings();
-        // invalidate the map world, forcing an update
+        // Finish outstanding map tiles before publishing new structure salts.
         getMapView()->deleteWorld();
+        g_extgen = dialog->getSettings();
         setMCList(g_extgen.experimentalVers);
         updateMapSeed();
     });
@@ -1163,6 +1207,12 @@ void MainWindow::onSelectedSeedChanged(uint64_t seed)
 void MainWindow::onSearchStatusChanged(bool running)
 {
     formGen48->setEnabled(!running);
+    // The list prefilter and full CPU checks must use the same structure salts.
+    bool lockSalts = running && viewerCudaEnabled() &&
+        formControl->getSearchConfig().searchtype == SEARCH_LIST;
+    ui->actionExtGen->setEnabled(!lockSalts);
+    for (ExtGenDialog *dialog : findChildren<ExtGenDialog*>())
+        dialog->setEnabled(!lockSalts);
 }
 
 void MainWindow::onUpdateConfig()

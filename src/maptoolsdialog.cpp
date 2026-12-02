@@ -26,7 +26,7 @@ MapToolsDialog::MapToolsDialog(QWidget *parent)
         grid->addWidget(check, i, 0);
 
         QLabel *icon = new QLabel();
-        icon->setPixmap(QPixmap(QString(":/icons/") + mapopt2str(opt)));
+        icon->setPixmap(QPixmap(QString(":/icons/") + mapopt2icon(opt)));
         grid->addWidget(icon, i, 1);
 
         QLabel *label = new QLabel(mapopt2display(opt));

@@ -1,8 +1,10 @@
 #include "tabbiomes.h"
 #include "ui_tabbiomes.h"
 
+#include "cuda_biomes.h"
 #include "message.h"
 #include "util.h"
+#include "viewercuda.h"
 
 #include <QDebug>
 #include <QFileDialog>
@@ -55,7 +57,8 @@ void AnalysisBiomes::runStatistics(Generator *g)
                     int h = dat.z2-z+1 < step ? dat.z2-z+1 : step;
                     Range r = {dat.scale, x, z, w, h, wi.y, 1};
                     int *ids = allocCache(g, r);
-                    genBiomes(g, ids, r);
+                    if (!cudaEndBiomeTile(*g, r, ids) && !cudaOverworldBiomeTile(*g, r, ids))
+                        genBiomes(g, ids, r);
                     for (int i = 0; i < w*h; i++)
                         idcnt[ ids[i] & 0xff ]++;
                     free(ids);

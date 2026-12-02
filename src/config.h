@@ -15,7 +15,7 @@
 
 #define PRECOMPUTE48_BUFSIZ ((int64_t)1 << 30)
 
-enum { MC_DEFAULT = MC_1_21_3 };
+enum { MC_DEFAULT = MC_26_3 };
 
 struct ExtGenConfig
 {
@@ -41,6 +41,11 @@ extern qreal g_iconscale;
 
 // Keep the extended generator settings in global scope.
 extern ExtGenConfig g_extgen;
+
+// Structure configuration provider used by cubiomes. This applies the
+// viewer's optional custom salts on top of the vanilla configuration.
+extern "C" int getStructureConfig_override(
+        int stype, int mc, StructureConfig *sconf);
 
 
 struct WorldInfo
@@ -120,6 +125,7 @@ enum {
     D_ANCIENTCITY,
     D_TRAILRUINS,
     D_CHAMBERS,
+    D_CAMP,
     D_PORTAL,
     D_PORTALN,
     D_FORTESS,
@@ -134,6 +140,7 @@ enum {
 
 QString mapopt2display(int opt);
 const char *mapopt2str(int opt);
+const char *mapopt2icon(int opt);
 int str2mapopt(const char *s);
 int mapopt2stype(int opt);
 

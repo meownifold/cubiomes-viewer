@@ -1,6 +1,12 @@
 #include "world.h"
 
 #include "util.h"
+#include "viewercuda.h"
+#include "cuda_biomes.h"
+#include "cuda_structures.cuh"
+
+#include "cubiomes/features/end_city.h"
+#include "cubiomes/features/fortress.h"
 
 #include <QPainterPath>
 #include <QSettings>
@@ -24,7 +30,7 @@ const QPixmap& getMapIcon(int opt, VarPos *vp)
     if (icons[D_DESERT].width() != w)
     {
         for (int sopt = D_DESERT; sopt <= D_STRONGHOLD; sopt++)
-            icons[sopt] = getPix(mapopt2str(sopt), w);
+            icons[sopt] = getPix(mapopt2icon(sopt), w);
         icons[D_PORTALN] = icons[D_PORTAL];
         iconzvil         = getPix("zombie", w);
         icongiant        = getPix("portal_giant", w);
@@ -165,6 +171,13 @@ void getStructs(std::vector<VarPos> *out, const StructureConfig sconf,
     int sj0 = floordiv(z0, sconf.regionSize * 16);
     int si1 = floordiv((x1-1), sconf.regionSize * 16);
     int sj1 = floordiv((z1-1), sconf.regionSize * 16);
+    if (si1 < si0 || sj1 < sj0) return;
+    int nz = sj1 - sj0 + 1;
+    int64_t regions = (si1 - si0 + 1) * (int64_t)nz;
+    bool batchRegions = viewerCudaEnabled() && regions >= 4096 &&
+        cudaSupportsStructure(sconf.structType, wi.mc);
+    std::vector<unsigned short> offsets;
+    size_t nextOffset = 0;
 
     // TODO: move generator to arguments?
     //       isViableStructurePos would have to be const (due to threading)
@@ -180,8 +193,23 @@ void getStructs(std::vector<VarPos> *out, const StructureConfig sconf,
         for (int j = sj0; j <= sj1; j++)
         {
             Pos p;
-            int ok = getStructurePos(sconf.structType, wi.mc, wi.seed, i, j, &p);
-            if (!ok)
+            if (batchRegions && nextOffset == offsets.size())
+            {
+                int64_t remaining = (int64_t)(si1-i) * nz + sj1-j+1;
+                offsets.resize(std::min<int64_t>(remaining, 65536));
+                batchRegions = cudaStructureOffsets(wi.seed, sconf, i, sj0, j-sj0,
+                    nz, (int)offsets.size(), offsets.data());
+                nextOffset = 0;
+            }
+            if (batchRegions)
+            {
+                unsigned short offset = offsets[nextOffset++];
+                if (offset == 0xffff) continue;
+                bool treasure = sconf.structType == Treasure;
+                p.x = cuda_structures::blockCoord(i, sconf.regionSize, offset & 255, treasure);
+                p.z = cuda_structures::blockCoord(j, sconf.regionSize, offset >> 8, treasure);
+            }
+            else if (!getStructurePos(sconf.structType, wi.mc, wi.seed, i, j, &p))
                 continue;
 
             if (p.x >= x0 && p.x < x1 && p.z >= z0 && p.z < z1)
@@ -438,7 +466,9 @@ void Quad::run()
         biomes = allocCache(g, r);
         if (!biomes) return;
 
-        int err = genBiomes(g, biomes, r);
+        int err = 0;
+        if (!cudaEndBiomeTile(*g,r,biomes) && !cudaOverworldBiomeTile(*g,r,biomes,viewerMapPrecision()))
+            err = genBiomes(g, biomes, r);
         if (err)
         {
             fprintf(

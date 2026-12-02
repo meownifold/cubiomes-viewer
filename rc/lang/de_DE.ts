@@ -17,7 +17,7 @@
 <context>
     <name>AnalysisLocations</name>
     <message>
-        <location filename="../../src/tablocations.cpp" line="103"/>
+        <location filename="../../src/tablocations.cpp" line="105"/>
         <source>@</source>
         <translation></translation>
     </message>
@@ -545,6 +545,16 @@
         <source>Pale Garden</source>
         <translation>Blasser Garten</translation>
     </message>
+    <message>
+        <location filename="../../src/util.cpp" line="162"/>
+        <source>Sulfur Caves</source>
+        <translation>Schwefelhöhlen</translation>
+    </message>
+    <message>
+        <location filename="../../src/util.cpp" line="164"/>
+        <source>Dappled Forest</source>
+        <translation>Gesprenkelter Wald</translation>
+    </message>
 </context>
 <context>
     <name>BiomeColorDialog</name>
@@ -698,34 +708,34 @@
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="125"/>
+        <location filename="../../src/conditiondialog.cpp" line="124"/>
         <source>Select category</source>
         <translation>Kategorie auswählen</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="130"/>
+        <location filename="../../src/conditiondialog.cpp" line="129"/>
         <source>Algorithm helpers</source>
         <translation>Algorithmenhelfer</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="129"/>
+        <location filename="../../src/conditiondialog.cpp" line="128"/>
         <source>Quad-structure</source>
         <translation>Quad-Struktur</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="128"/>
+        <location filename="../../src/conditiondialog.cpp" line="127"/>
         <source>Structures</source>
         <translation>Strukturen</translation>
     </message>
     <message>
         <location filename="../../src/conditiondialog.ui" line="464"/>
-        <location filename="../../src/conditiondialog.cpp" line="127"/>
+        <location filename="../../src/conditiondialog.cpp" line="126"/>
         <source>Biomes</source>
         <translation>Biome</translation>
     </message>
     <message>
         <location filename="../../src/conditiondialog.ui" line="47"/>
-        <location filename="../../src/conditiondialog.cpp" line="1178"/>
+        <location filename="../../src/conditiondialog.cpp" line="1182"/>
         <source>Select type</source>
         <translation>Typ auswählen</translation>
     </message>
@@ -751,7 +761,7 @@
     </message>
     <message>
         <location filename="../../src/conditiondialog.ui" line="164"/>
-        <location filename="../../src/conditiondialog.cpp" line="669"/>
+        <location filename="../../src/conditiondialog.cpp" line="668"/>
         <source>Location</source>
         <translation>Ort</translation>
     </message>
@@ -760,7 +770,7 @@
         <location filename="../../src/conditiondialog.ui" line="182"/>
         <location filename="../../src/conditiondialog.ui" line="192"/>
         <location filename="../../src/conditiondialog.ui" line="202"/>
-        <location filename="../../src/conditiondialog.cpp" line="671"/>
+        <location filename="../../src/conditiondialog.cpp" line="670"/>
         <source>Lower bound (inclusive)</source>
         <translation>Untere Grenze (einschließlich)</translation>
     </message>
@@ -792,7 +802,7 @@
         <location filename="../../src/conditiondialog.ui" line="229"/>
         <location filename="../../src/conditiondialog.ui" line="239"/>
         <location filename="../../src/conditiondialog.ui" line="249"/>
-        <location filename="../../src/conditiondialog.cpp" line="672"/>
+        <location filename="../../src/conditiondialog.cpp" line="671"/>
         <source>Upper bound (inclusive)</source>
         <translation>Obere Grenze (einschließlich)</translation>
     </message>
@@ -1306,8 +1316,8 @@ werden die Stichprobenpunkte einzeln weitergegeben</translation>
         <translation>Keller</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="478"/>
-        <location filename="../../src/conditiondialog.cpp" line="786"/>
+        <location filename="../../src/conditiondialog.cpp" line="477"/>
+        <location filename="../../src/conditiondialog.cpp" line="785"/>
         <source>Generates any of:</source>
         <translation>Generiert beliebige von:</translation>
     </message>
@@ -1317,120 +1327,120 @@ werden die Stichprobenpunkte einzeln weitergegeben</translation>
         <translation>Beschreibung/Notizen</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="46"/>
+        <location filename="../../src/conditiondialog.cpp" line="45"/>
         <source>MC %1</source>
         <comment>Minecraft version</comment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="131"/>
+        <location filename="../../src/conditiondialog.cpp" line="130"/>
         <source>Other</source>
         <translation>Andere</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="158"/>
+        <location filename="../../src/conditiondialog.cpp" line="157"/>
         <source>Oceanic</source>
         <translation>Ozean</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="159"/>
+        <location filename="../../src/conditiondialog.cpp" line="158"/>
         <source>Warm</source>
         <translation>Warm</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="160"/>
+        <location filename="../../src/conditiondialog.cpp" line="159"/>
         <source>Lush</source>
         <translation>Üppig</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="161"/>
+        <location filename="../../src/conditiondialog.cpp" line="160"/>
         <source>Cold</source>
         <translation>Kalt</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="162"/>
+        <location filename="../../src/conditiondialog.cpp" line="161"/>
         <source>Freezing</source>
         <translation>Frost</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="163"/>
+        <location filename="../../src/conditiondialog.cpp" line="162"/>
         <source>Special Warm</source>
         <translation>Ungewöhlich warm</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="164"/>
+        <location filename="../../src/conditiondialog.cpp" line="163"/>
         <source>Special Lush</source>
         <translation>Ungewöhlich üppig</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="165"/>
+        <location filename="../../src/conditiondialog.cpp" line="164"/>
         <source>Special Cold</source>
         <translation>Ungewohnlich kalt</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="204"/>
+        <location filename="../../src/conditiondialog.cpp" line="203"/>
         <source>Temperature</source>
         <translation>Temperatur</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="204"/>
+        <location filename="../../src/conditiondialog.cpp" line="203"/>
         <source>Humidity</source>
         <translation>Feuchtigkeit</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="204"/>
+        <location filename="../../src/conditiondialog.cpp" line="203"/>
         <source>Continentalness</source>
         <translation>Kontinentalheit</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="205"/>
+        <location filename="../../src/conditiondialog.cpp" line="204"/>
         <source>Erosion</source>
         <translation>Erosion</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="205"/>
+        <location filename="../../src/conditiondialog.cpp" line="204"/>
         <source>Depth</source>
         <translation>Tiefe</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="205"/>
+        <location filename="../../src/conditiondialog.cpp" line="204"/>
         <source>Weirdness</source>
         <translation>Verrücktheit</translation>
     </message>
     <message>
+        <location filename="../../src/conditiondialog.cpp" line="226"/>
         <location filename="../../src/conditiondialog.cpp" line="227"/>
-        <location filename="../../src/conditiondialog.cpp" line="228"/>
         <source>-Inf</source>
         <translation></translation>
     </message>
     <message>
+        <location filename="../../src/conditiondialog.cpp" line="226"/>
         <location filename="../../src/conditiondialog.cpp" line="227"/>
-        <location filename="../../src/conditiondialog.cpp" line="228"/>
         <source>+Inf</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="237"/>
+        <location filename="../../src/conditiondialog.cpp" line="236"/>
         <source>Require full range instead of intersection</source>
         <translation>Erfordert vollen Grenzbereich anstelle einer Überschneidung</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="267"/>
+        <location filename="../../src/conditiondialog.cpp" line="266"/>
         <source>  -Inf</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="269"/>
+        <location filename="../../src/conditiondialog.cpp" line="268"/>
         <source>  +Inf</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="326"/>
+        <location filename="../../src/conditiondialog.cpp" line="325"/>
         <source>[script not found]</source>
         <translation>[Skript nicht gefunden]</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/conditiondialog.cpp" line="927"/>
+        <location filename="../../src/conditiondialog.cpp" line="926"/>
         <source>The biome locator checks for %n instance(s), each of size %1, which cannot be satisfied by an area of size
 %2%3%4 = %5 &lt; %6 @ scale 1:%7.</source>
         <translation>
@@ -1441,35 +1451,35 @@ werden die Stichprobenpunkte einzeln weitergegeben</translation>
         </translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="950"/>
+        <location filename="../../src/conditiondialog.cpp" line="954"/>
         <source>Cave biomes do not generate above Y = 246.
 The sampling height should be lowered.</source>
         <translation>Unterirdische Biome generieren nicht über Y = 246.
 Die Evaluierungshöhe sollte angepasst werden.</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="951"/>
-        <location filename="../../src/conditiondialog.cpp" line="983"/>
+        <location filename="../../src/conditiondialog.cpp" line="955"/>
+        <location filename="../../src/conditiondialog.cpp" line="987"/>
         <source>Continue anyway?</source>
         <translation>Trotzdem fortfahren?</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="962"/>
+        <location filename="../../src/conditiondialog.cpp" line="966"/>
         <source>No Allowed Biomes</source>
         <translation>Keine Erlaubten Biome</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="982"/>
+        <location filename="../../src/conditiondialog.cpp" line="986"/>
         <source>The selected area does not contain a range where a quad-structure can generate.</source>
         <translation>Die ausgewählte Fläche enthält kein Intervall in der Quad-Strukturen vorkommen.</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="959"/>
+        <location filename="../../src/conditiondialog.cpp" line="963"/>
         <source>The set of allowed biomes is empty, which can never be satisfied. Please include some biomes for the required proportion.</source>
         <translation>Die Menge von erlaubten Biomen ist leer. Bitte mindestens ein Biom für die erforderte Abdeckung inkludieren.</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="981"/>
+        <location filename="../../src/conditiondialog.cpp" line="985"/>
         <source>Bad Area for Quad-Structure</source>
         <translation>Schlechte Flächendefinition für Quad-Strukturen</translation>
     </message>
@@ -1482,47 +1492,47 @@ Continue anyway?</source>
 Trozdem fortfahren?</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="670"/>
+        <location filename="../../src/conditiondialog.cpp" line="669"/>
         <source>From floor(-x/2) to floor(x/2) on both axes (inclusive)</source>
         <translation>Von floor(-x/2) bis floor(x/2) auf beiden Axen (einschließlich)</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="719"/>
+        <location filename="../../src/conditiondialog.cpp" line="718"/>
         <source>Sampling scale:</source>
         <translation>Biommaßstab:</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="756"/>
+        <location filename="../../src/conditiondialog.cpp" line="755"/>
         <source>Generation layer:</source>
         <translation>Generator Lage:</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="900"/>
+        <location filename="../../src/conditiondialog.cpp" line="899"/>
         <source>No allowed start pieces specified. Condition can never be true.</source>
         <translation>Kein erlaubter Konstruktionsstart angegeben. Bedingung ist nie wahr.</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="901"/>
+        <location filename="../../src/conditiondialog.cpp" line="900"/>
         <source>Missing Start Piece</source>
         <translation>Kein Konstruktionsstart</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="911"/>
+        <location filename="../../src/conditiondialog.cpp" line="910"/>
         <source>The condition contains a climate range which is unbounded with the full range required, which can never be satisfied.</source>
         <translation>Die Bedingung erwartet unbeschränkte Klimagrenzen as gefordert, was nie zutreffen kann.</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="915"/>
+        <location filename="../../src/conditiondialog.cpp" line="914"/>
         <source>Bad Climate Range</source>
         <translation>Schlechte Klimagrenzen</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="934"/>
+        <location filename="../../src/conditiondialog.cpp" line="933"/>
         <source>Area Insufficient</source>
         <translation>Bereich ist zu klein</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="949"/>
+        <location filename="../../src/conditiondialog.cpp" line="953"/>
         <source>Bad Surface Height</source>
         <translation>Schlechte Oberflächenhöhe</translation>
     </message>
@@ -1535,72 +1545,72 @@ Continue anyway?</source>
 Trozdem fortfahren?</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="1256"/>
+        <location filename="../../src/conditiondialog.cpp" line="1260"/>
         <source>Help: area entry</source>
         <translation>Hilfe: Bereichseingabe</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="1257"/>
+        <location filename="../../src/conditiondialog.cpp" line="1261"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The area can be entered via &lt;b&gt;custom&lt;/b&gt; rectangle, that is defined by its two opposing corners, relative to a center point. These bounds are inclusive.&lt;/p&gt;&lt;p&gt;Alternatively, the area can be defined as a &lt;b&gt;centered square&lt;/b&gt; with a certain side length. In this case the area has the bounds: [-X/2, +X/2] on both axes, rounding down and bounds included. For example a centered square with side 3 will go from -2 to 1 for both the X and Z axes.&lt;/p&gt;&lt;p&gt;Some filters have a scaling associated with them. This means the condition only checks on a grid with that spacing. An area with a range from -21 to 21 at scale 1:16 may effectively be expanded to -32 to 31, and get sampled at -32, -16, 0 and 16.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="1435"/>
+        <location filename="../../src/conditiondialog.cpp" line="1439"/>
         <source>(~%1 sq. chunks)</source>
         <translation>(~%1 Chunks)</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="1437"/>
+        <location filename="../../src/conditiondialog.cpp" line="1441"/>
         <source>(%1 sq. chunks)</source>
         <translation>(%1 Chunks)</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="1445"/>
+        <location filename="../../src/conditiondialog.cpp" line="1449"/>
         <source>Unsaved changes</source>
         <translation>Ungespeicherte Änderungen</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="1446"/>
+        <location filename="../../src/conditiondialog.cpp" line="1450"/>
         <source>Discard unsaved changes?</source>
         <translation>Ungespeicherte Änderungen verwerfen?</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="1535"/>
+        <location filename="../../src/conditiondialog.cpp" line="1539"/>
         <source>Save lua script</source>
         <translation>Lua Skript speichern</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="1535"/>
+        <location filename="../../src/conditiondialog.cpp" line="1539"/>
         <source>Lua script (*.lua)</source>
         <translation>Lua Skript (*.lua)</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="1550"/>
+        <location filename="../../src/conditiondialog.cpp" line="1554"/>
         <source>Empty check functions</source>
         <translation>Leere check Funktion</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="1551"/>
+        <location filename="../../src/conditiondialog.cpp" line="1555"/>
         <source>Village along the way from A to B</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="1592"/>
+        <location filename="../../src/conditiondialog.cpp" line="1596"/>
         <source>Lua examples</source>
         <translation>Lua Beispiele</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="1593"/>
+        <location filename="../../src/conditiondialog.cpp" line="1597"/>
         <source>Replace editor content with example:</source>
         <translation>Den Editorinhalt mit Beispiel ersetzen:</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="1619"/>
+        <location filename="../../src/conditiondialog.cpp" line="1623"/>
         <source>Help: Lua script</source>
         <translation>Hilfe: Lua Skript</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="1620"/>
+        <location filename="../../src/conditiondialog.cpp" line="1624"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lua scripts allow the user to write custom filters. A valid Lua filtering script has to define a&lt;/p&gt;&lt;p&gt;&lt;b&gt;check(seed, at, deps)&lt;/b&gt;&lt;/p&gt;&lt;p&gt;function, that evaluates when a seed satisfies the condition. It should return a &lt;b&gt;x, z&lt;/b&gt; value pair that is the block position for other conditions to reference as the relative location. If the condition fails, the function can return &lt;b&gt;nil&lt;/b&gt; instead.&lt;/p&gt;&lt;p&gt;The arguments of &lt;b&gt;check()&lt;/b&gt; are in order:&lt;/p&gt;&lt;p&gt;&lt;dl&gt;&lt;dt&gt;&lt;b&gt;seed&lt;/b&gt;&lt;dd&gt;the current world seed&lt;dt&gt;&lt;b&gt;at&lt;/b&gt; = {x, z}&lt;dd&gt;the relative location of the parent condition&lt;dt&gt;&lt;b&gt;deps&lt;/b&gt; = [..]{x, z, id, parent}&lt;dd&gt;a list of tables with information on the dependent conditions (i.e. those later in the conditions list)&lt;/dl&gt;&lt;/p&gt;&lt;p&gt;Optionally, the script can also define a &lt;b&gt;check48()&lt;/b&gt; function, with a similar prototype, that tests whether a given 48-bit seed base is worth investigating further.&lt;/p&gt;&lt;p&gt;A few global symbols are predefined. These include the biome ID and structure type enums from cubiomes, which means they can be referred to by their names (such as &lt;b&gt;flower_forest&lt;/b&gt; or &lt;b&gt;Village&lt;/b&gt;). Furthermore, the following functions are available:&lt;/p&gt;&lt;p&gt;&lt;dl&gt;&lt;dt&gt;&lt;b&gt;getBiomeAt(x, z)&lt;/b&gt;&lt;dt&gt;&lt;b&gt;getBiomeAt(x, y, z)&lt;/b&gt;&lt;dd&gt;returns the overworld biome at the given block coordinates&lt;/p&gt;&lt;p&gt;&lt;dt&gt;&lt;b&gt;getStructures(type, x1, z1, x2, z2)&lt;/b&gt;&lt;dd&gt;returns a list of &lt;b&gt;{x, z}&lt;/b&gt; structure positions for the specified structure &lt;b&gt;type&lt;/b&gt; within the area spanning the block positions &lt;b&gt;x1, z1&lt;/b&gt; to &lt;b&gt;x2, z2&lt;/b&gt;, or &lt;b&gt;nil&lt;/b&gt; upon failure&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2210,354 +2220,354 @@ Fortfahren und Überschreiben?</translation>
 <context>
     <name>Filter</name>
     <message>
-        <location filename="../../src/search.cpp" line="33"/>
+        <location filename="../../src/search.cpp" line="37"/>
         <source>Conditions</source>
         <translation>Bedingungen</translation>
     </message>
     <message>
-        <location filename="../../src/search.cpp" line="59"/>
+        <location filename="../../src/search.cpp" line="63"/>
         <source>[script missing]</source>
         <translation>[Kein Skript]</translation>
     </message>
     <message>
-        <location filename="../../src/search.cpp" line="296"/>
+        <location filename="../../src/search.cpp" line="300"/>
         <source>missing script for condition %1</source>
         <translation>Fehlender Skript für Bedingung %1</translation>
     </message>
     <message>
-        <location filename="../../src/search.cpp" line="301"/>
+        <location filename="../../src/search.cpp" line="305"/>
         <source>Condition %1:
 </source>
         <translation>Bedingung %1:
 </translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="149"/>
+        <location filename="../../src/search.h" line="166"/>
         <source>OR logic gate</source>
         <translation>OR Logik</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="150"/>
+        <location filename="../../src/search.h" line="167"/>
         <source>Evaluates as true when any of the conditions that reference it (by relative location) are met. When no referencing conditions are defined, it defaults to true.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="158"/>
+        <location filename="../../src/search.h" line="175"/>
         <source>NOT logic gate</source>
         <translation>NOT Logik</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="159"/>
+        <location filename="../../src/search.h" line="176"/>
         <source>Evaluates as true when none of the conditions that reference it (by relative location) are met. When no referencing conditions are defined, it defaults to true.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="167"/>
+        <location filename="../../src/search.h" line="184"/>
         <source>Lua</source>
         <translation>Lua</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="168"/>
+        <location filename="../../src/search.h" line="185"/>
         <source>Define custom conditions using Lua scripts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="174"/>
+        <location filename="../../src/search.h" line="191"/>
         <source>Coordinate factor x/8</source>
         <translation>Koordinaten x/8</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="175"/>
+        <location filename="../../src/search.h" line="192"/>
         <source>Divides relative location by 8, from Overworld to Nether.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="181"/>
+        <location filename="../../src/search.h" line="198"/>
         <source>Coordinate factor x*8</source>
         <translation>Koordinaten x*8</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="182"/>
+        <location filename="../../src/search.h" line="199"/>
         <source>Multiplies relative location by 8, from Nether to Overworld.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="188"/>
+        <location filename="../../src/search.h" line="205"/>
         <source>Spiral iterator</source>
         <translation>Spiral Iterator</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="189"/>
+        <location filename="../../src/search.h" line="206"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;Spiral iterator conditions can be used to move a testing position across a given area using a certain step size. Other conditions that refer to it as a relative location will be checked at each step. The iteration is performed in a spiral, so positions closer to the center get priority.&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="201"/>
+        <location filename="../../src/search.h" line="218"/>
         <source>Quad-hut (ideal)</source>
         <translation>Quad-Hut (Ideal)</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="202"/>
+        <location filename="../../src/search.h" line="219"/>
         <source>The lower 48-bits provide potential for four swamp huts in spawning range, in one of the best configurations that exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="210"/>
+        <location filename="../../src/search.h" line="227"/>
         <source>Quad-hut (classic)</source>
         <translation>Quad-Hut (Klassisch)</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="211"/>
+        <location filename="../../src/search.h" line="228"/>
         <source>The lower 48-bits provide potential for four swamp huts in spawning range, in one of the &quot;classic&quot; configurations. (Checks for huts in the nearest 2x2 chunk corners of each region.)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="221"/>
+        <location filename="../../src/search.h" line="238"/>
         <source>Quad-hut (normal)</source>
         <translation>Quad-Hut (Normal)</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="222"/>
+        <location filename="../../src/search.h" line="239"/>
         <source>The lower 48-bits provide potential for four swamp huts in spawning range, such that all of them are within 128 blocks of a single AFK location, including a vertical tolerance for a fall damage chute.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="232"/>
+        <location filename="../../src/search.h" line="249"/>
         <source>Quad-hut (barely)</source>
         <translation>Quad-Hut (Dürftig)</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="233"/>
+        <location filename="../../src/search.h" line="250"/>
         <source>The lower 48-bits provide potential for four swamp huts in spawning range, in any configuration, such that the bounding boxes are within 128 blocks of a single AFK location.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="242"/>
+        <location filename="../../src/search.h" line="259"/>
         <source>Quad-ocean-monument (&gt;95%)</source>
         <translation>Quad-Monument (&gt;95%)</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="243"/>
+        <location filename="../../src/search.h" line="260"/>
         <source>The lower 48-bits provide potential for 95% of the area of four ocean monuments to be within 128 blocks of an AFK location.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="252"/>
+        <location filename="../../src/search.h" line="269"/>
         <source>Quad-ocean-monument (&gt;90%)</source>
         <translation>Quad-Monument (&gt;90%)</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="253"/>
+        <location filename="../../src/search.h" line="270"/>
         <source>The lower 48-bits provide potential for 90% of the area of four ocean monuments to be within 128 blocks of an AFK location.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="272"/>
+        <location filename="../../src/search.h" line="289"/>
         <source>Allows only seeds with the included (+) biomes in the specified area and discard those that have biomes that are explicitly excluded (-).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="295"/>
+        <location filename="../../src/search.h" line="312"/>
         <source>Allows only seeds with the included (+) biomes in the specified area and discard those that have biomes that are explicitly excluded (-) at layer RIVER with scale 1:4. This layer does not generate ocean variants.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="305"/>
+        <location filename="../../src/search.h" line="322"/>
         <source>Allows only seeds with the included (+) biomes in the specified area and discard those that have biomes that are explicitly excluded (-) at layer OCEAN TEMPERATURE with scale 1:256. This generation layer depends only on the lower 48-bits of the seed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="316"/>
+        <location filename="../../src/search.h" line="333"/>
         <source>Custom limits for the required and allowed climate noise parameters that the specified area should cover.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="324"/>
+        <location filename="../../src/search.h" line="341"/>
         <source>Samples climate noise in a given area to find if a proportion of the biomes match a set of allowed biomes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="332"/>
+        <location filename="../../src/search.h" line="349"/>
         <source>Finds the location where a climate parameter reaches its minimum or maximum.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="339"/>
+        <location filename="../../src/search.h" line="356"/>
         <source>Finds the center position of a given biome.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="345"/>
+        <location filename="../../src/search.h" line="362"/>
         <source>Locate biome center 1:256</source>
         <translation>Biomzentrum Lokalisieren 1:256</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="346"/>
+        <location filename="../../src/search.h" line="363"/>
         <source>Finds the center position of a given biome. Based on the 1:256 biome layer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="352"/>
+        <location filename="../../src/search.h" line="369"/>
         <source>Temperature categories</source>
         <translation>Temeraturkategorieen</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="353"/>
+        <location filename="../../src/search.h" line="370"/>
         <source>Checks that the area has a minimum of all the required temperature categories.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="459"/>
+        <location filename="../../src/search.h" line="476"/>
         <source>Ocean ruin</source>
         <translation>Ozeanruine</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="262"/>
+        <location filename="../../src/search.h" line="279"/>
         <source>Biome samples</source>
         <translation>Biom Stichproben</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="263"/>
+        <location filename="../../src/search.h" line="280"/>
         <source>Samples biomes in a given area to find if a proportion of the biomes match a set of allowed biomes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="271"/>
+        <location filename="../../src/search.h" line="288"/>
         <source>Overworld at scale</source>
         <translation>Oberwelt bei Maßstab</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="279"/>
+        <location filename="../../src/search.h" line="296"/>
         <source>Nether at scale</source>
         <translation>Nether bei Maßstab</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="280"/>
+        <location filename="../../src/search.h" line="297"/>
         <source>Nether biomes sampled on a scaled grid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="286"/>
+        <location filename="../../src/search.h" line="303"/>
         <source>End at scale</source>
         <translation>Ende bei Maßstab</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="287"/>
+        <location filename="../../src/search.h" line="304"/>
         <source>End biomes sampled on a scaled grid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="294"/>
+        <location filename="../../src/search.h" line="311"/>
         <source>Biome layer 1:4 RIVER</source>
         <translation>Biomlage 1:4 RIVER</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="304"/>
+        <location filename="../../src/search.h" line="321"/>
         <source>Biome layer 1:256 O.TEMP</source>
         <translation>Biomlage 1:256 O.TEMP</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="315"/>
+        <location filename="../../src/search.h" line="332"/>
         <source>Climate parameters</source>
         <translation>Klimaparameter</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="331"/>
+        <location filename="../../src/search.h" line="348"/>
         <source>Locate climate extreme</source>
         <translation>Klimaextrem Lokalisieren</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="338"/>
+        <location filename="../../src/search.h" line="355"/>
         <source>Locate biome center</source>
         <translation>Biomzentrum Lokalisieren</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="360"/>
+        <location filename="../../src/search.h" line="377"/>
         <source>Spawn</source>
         <translation>Spawnpunkt</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="367"/>
+        <location filename="../../src/search.h" line="384"/>
         <source>Slime chunk</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="373"/>
+        <location filename="../../src/search.h" line="390"/>
         <source>Surface height</source>
         <translation>Oberflächenhöhe</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="374"/>
+        <location filename="../../src/search.h" line="391"/>
         <source>Check the approximate surface height at scale 1:4 at a single coordinate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="381"/>
+        <location filename="../../src/search.h" line="398"/>
         <source>First stronghold</source>
         <translation>Erste Festung</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="382"/>
+        <location filename="../../src/search.h" line="399"/>
         <source>Finds the approxmiate location of the first stronghold (+/-112 blocks). Depends only on the 48-bit seed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="390"/>
+        <location filename="../../src/search.h" line="407"/>
         <source>Stronghold</source>
         <translation>Festung</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="397"/>
+        <location filename="../../src/search.h" line="414"/>
         <source>Village</source>
         <translation>Dorf</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="404"/>
+        <location filename="../../src/search.h" line="421"/>
         <source>Abandoned mineshaft</source>
         <translation>Mine</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="411"/>
+        <location filename="../../src/search.h" line="428"/>
         <source>Desert pyramid</source>
         <translation>Wüstentempel</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="412"/>
+        <location filename="../../src/search.h" line="429"/>
         <source>In version 1.18+, desert pyramids depend on surface height and may fail to generate near caves/aquifers, rivers and oceans.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="420"/>
+        <location filename="../../src/search.h" line="437"/>
         <source>Jungle temple</source>
         <translation>Dschungeltempel</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="421"/>
+        <location filename="../../src/search.h" line="438"/>
         <source>In version 1.18+, jungle temples depend on surface height and may fail to generate near caves/aquifers, rivers and oceans.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="429"/>
+        <location filename="../../src/search.h" line="446"/>
         <source>Swamp hut</source>
         <translation>Sumpfhütte</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="436"/>
+        <location filename="../../src/search.h" line="453"/>
         <source>Ocean monument</source>
         <translation>Ozeanmonument</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="443"/>
+        <location filename="../../src/search.h" line="460"/>
         <source>Igloo</source>
         <translation>Iglu</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="450"/>
+        <location filename="../../src/search.h" line="467"/>
         <source>Woodland mansion</source>
         <translation>Waldanwesen</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="451"/>
+        <location filename="../../src/search.h" line="468"/>
         <source>In version 1.18+, mansions depend on surface height and may fail to generate near caves/aquifers, rivers and oceans.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2566,93 +2576,98 @@ Fortfahren und Überschreiben?</translation>
         <translation type="vanished">Ozeanruine</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="466"/>
+        <location filename="../../src/search.h" line="483"/>
         <source>Shipwreck</source>
         <translation>Schiffswrack</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="473"/>
+        <location filename="../../src/search.h" line="490"/>
         <source>Buried treasure</source>
         <translation>Vergrabener Schatz</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="474"/>
+        <location filename="../../src/search.h" line="491"/>
         <source>Buried treasures are always positioned near the center of a chunk rather than a chunk boarder. Make sure the testing area is set accordingly.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="483"/>
+        <location filename="../../src/search.h" line="500"/>
         <source>Desert well</source>
         <translation>Wüstenbrunnen</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="490"/>
+        <location filename="../../src/search.h" line="507"/>
         <source>Pillager outpost</source>
         <translation>Plünderer-Außenposten</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="497"/>
+        <location filename="../../src/search.h" line="514"/>
         <source>Ancient city</source>
         <translation>Antike Stadt</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="504"/>
+        <location filename="../../src/search.h" line="521"/>
         <source>Trail ruins</source>
         <translation>Pfadruine</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="511"/>
+        <location filename="../../src/search.h" line="528"/>
         <source>Trial chambers</source>
         <translation>Prüfungskammern</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="518"/>
+        <location filename="../../src/search.h" line="535"/>
+        <source>Abandoned camp</source>
+        <translation>Verlassenes Lager</translation>
+    </message>
+    <message>
+        <location filename="../../src/search.h" line="542"/>
         <source>Ruined portal (overworld)</source>
         <translation>Portalruine (Oberwelt)</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="525"/>
+        <location filename="../../src/search.h" line="549"/>
         <source>Ruined portal (nether)</source>
         <translation>Portalruine (Nether)</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="532"/>
+        <location filename="../../src/search.h" line="556"/>
         <source>Nether fortress</source>
         <translation>Netherfestung</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="539"/>
+        <location filename="../../src/search.h" line="563"/>
         <source>Bastion remnant</source>
         <translation>Bastionsruine</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="546"/>
+        <location filename="../../src/search.h" line="570"/>
         <source>End city</source>
         <translation>Endsiedlung</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="553"/>
+        <location filename="../../src/search.h" line="577"/>
         <source>End gateway</source>
         <translation>Endtransitportal</translation>
     </message>
     <message>
-        <location filename="../../src/search.h" line="554"/>
+        <location filename="../../src/search.h" line="578"/>
         <source>Checks only scattered return gateways. Does not include those generated when defeating the dragon.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/scripts.cpp" line="225"/>
+        <location filename="../../src/scripts.cpp" line="219"/>
         <source>function check() was not defined</source>
         <translation>Function check() wurde nicht definiert</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="597"/>
+        <location filename="../../src/conditiondialog.cpp" line="596"/>
         <source>Locate climate minimum/maximum</source>
         <translation>Klima Minima/Maxima lokalizieren</translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="603"/>
-        <location filename="../../src/search.h" line="323"/>
+        <location filename="../../src/conditiondialog.cpp" line="602"/>
+        <location filename="../../src/search.h" line="340"/>
         <source>Climate noise samples</source>
         <translation>Klima Stichproben</translation>
     </message>
@@ -3058,17 +3073,17 @@ Nur für Strukturen mit region-size = 32 und chunk-gap = 8</translation>
         <translation>Seed:</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="122"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="125"/>
         <source>incremental</source>
         <translation>Inkrementell</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="123"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="126"/>
         <source>48-bit only</source>
         <translation>48-Bit Teil-Seed</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="124"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="127"/>
         <source>48-bit family blocks</source>
         <translation>48-Bit Seedblöcke</translation>
     </message>
@@ -3079,8 +3094,8 @@ Nur für Strukturen mit region-size = 32 und chunk-gap = 8</translation>
     </message>
     <message>
         <location filename="../../src/formsearchcontrol.ui" line="136"/>
-        <location filename="../../src/formsearchcontrol.cpp" line="305"/>
-        <location filename="../../src/formsearchcontrol.cpp" line="417"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="308"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="420"/>
         <source>Start search</source>
         <translation>Suche starten</translation>
     </message>
@@ -3090,19 +3105,19 @@ Nur für Strukturen mit region-size = 32 und chunk-gap = 8</translation>
         <translation>Bereit</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="256"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="259"/>
         <source>Failed to load 64-bit seed list from file:
 &quot;%1&quot;</source>
         <translation>64-Bit Seedliste konnte nicht geladen werden:
 &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="369"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="372"/>
         <source>Please define some constraints using the &quot;Add&quot; button.</source>
         <translation>Erst Bedingungen mit der &quot;Neu&quot; Taste hinzufügen.</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="374"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="377"/>
         <source>No seed list file selected.</source>
         <translation>Keine Datei für die Seedliste ausgewählt.</translation>
     </message>
@@ -3111,65 +3126,65 @@ Nur für Strukturen mit region-size = 32 und chunk-gap = 8</translation>
         <translation type="vanished">Suche läuft noch.</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="401"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="404"/>
         <source>Abort search</source>
         <translation>Suche abbrechen</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="444"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="447"/>
         <source>Load seed list</source>
         <translation>Seedliste laden</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="434"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="437"/>
         <source>Text files (*.txt);;Any files (*)</source>
         <translation>Textdateien (*.txt);;Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="255"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="258"/>
         <source>Warning</source>
         <translation>Warnung</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="257"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="260"/>
         <source>Reset list path?</source>
         <translation>Dateipfad der Liste zurücksetzen?</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="476"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="479"/>
         <source>Remove selected seed</source>
         <translation>Angewählte Seeds löschen</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="481"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="484"/>
         <source>Copy selected seed</source>
         <translation>Seed kopieren</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="486"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="489"/>
         <source>Copy seed list</source>
         <translation>Seedliste kopieren</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="783"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="786"/>
         <source>Done</source>
         <comment>Progressbar</comment>
         <translation>Fertig</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="785"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="788"/>
         <source>Idle</source>
         <comment>Progressbar</comment>
         <translation>Bereit</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="796"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="799"/>
         <source>Running...</source>
         <comment>Progressbar</comment>
         <translation>Gestartet...</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../src/formsearchcontrol.cpp" line="492"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="495"/>
         <source>Paste %n seed(s) from clipboard</source>
         <translation>
             <numerusform>%n Seed einfügen</numerusform>
@@ -3177,22 +3192,22 @@ Nur für Strukturen mit region-size = 32 und chunk-gap = 8</translation>
         </translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="125"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="128"/>
         <source>seed list from file...</source>
         <translation>Seedliste aus Datei...</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="502"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="505"/>
         <source>Help: search types</source>
         <translation>Hilfe: Suchmodus</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="503"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="506"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The &lt;b&gt;incremental&lt;/b&gt; search checks seeds in numerical order, except for grouping seeds into work items for parallelization. This is the recommended option for general searches. You can restrict this type of search to a value range using the &amp;quot;...&amp;quot; button.&lt;/p&gt;&lt;p&gt;When using &lt;b&gt;48-bit only&lt;/b&gt;, the search checks partial seeds and will not test the full conditions. Instead it yields seed bases that may satify the conditions without knowing the upper 16-bit of the seed. A session file saved from this search is suitable to be used later with the 48-bit generator to look for matching seeds.&lt;/p&gt;&lt;p&gt;With &lt;b&gt;48-bit family blocks&lt;/b&gt; the search looks for suitable 48-bit seeds first and parallelizes the search through the upper 16-bits. This search type can be a better match for exhaustive searches and those with very restrictive structure requirements.&lt;/p&gt;&lt;p&gt;Load a &lt;b&gt;seed list from a file&lt;/b&gt; to search through an existing set of seeds. The seeds should be in decimal ASCII text, separated by newline characters. You can browse for a file using the &amp;quot;...&amp;quot; button. (The seed generator is ignored with this option.)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="689"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="692"/>
         <source>Maximum number of results reached (%1).</source>
         <translation>Maximale Anzahl von Ergebnissen erreicht (%1).</translation>
     </message>
@@ -3249,52 +3264,52 @@ Trozdem fortfahren?</translation>
 <context>
     <name>Layer</name>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="695"/>
+        <location filename="../../src/conditiondialog.cpp" line="694"/>
         <source>1:1 Voronoi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="696"/>
+        <location filename="../../src/conditiondialog.cpp" line="695"/>
         <source>1:4 River Mix</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="697"/>
+        <location filename="../../src/conditiondialog.cpp" line="696"/>
         <source>1:4 Ocean Mix</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="698"/>
+        <location filename="../../src/conditiondialog.cpp" line="697"/>
         <source>1:4 Zoom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="699"/>
+        <location filename="../../src/conditiondialog.cpp" line="698"/>
         <source>1:16 Swamp River</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="700"/>
+        <location filename="../../src/conditiondialog.cpp" line="699"/>
         <source>1:16 Shore</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="701"/>
+        <location filename="../../src/conditiondialog.cpp" line="700"/>
         <source>1:64 Hills</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="702"/>
+        <location filename="../../src/conditiondialog.cpp" line="701"/>
         <source>1:64 Sunflower</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="703"/>
+        <location filename="../../src/conditiondialog.cpp" line="702"/>
         <source>1:256 Biome</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/conditiondialog.cpp" line="704"/>
+        <location filename="../../src/conditiondialog.cpp" line="703"/>
         <source>1:256 Bamboo</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3812,8 +3827,8 @@ Trozdem fortfahren?</translation>
     </message>
     <message>
         <location filename="../../src/mainwindow.ui" line="716"/>
-        <location filename="../../src/mainwindow.cpp" line="1027"/>
-        <location filename="../../src/mainwindow.cpp" line="1337"/>
+        <location filename="../../src/mainwindow.cpp" line="1021"/>
+        <location filename="../../src/mainwindow.cpp" line="1331"/>
         <source>Undock map</source>
         <translation>Karte ausdocken</translation>
     </message>
@@ -3893,109 +3908,109 @@ Trozdem fortfahren?</translation>
         <translation>Ende</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="213"/>
+        <location filename="../../src/mainwindow.cpp" line="214"/>
         <source>Conditions</source>
         <translation>Bedingungen</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="217"/>
+        <location filename="../../src/mainwindow.cpp" line="218"/>
         <source>Help: Conditions</source>
         <translation>Hilfe: Bedingungen</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="218"/>
+        <location filename="../../src/mainwindow.cpp" line="219"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The search conditions define the properties by which potential seeds are filtered.&lt;/p&gt;&lt;p&gt;Conditions can reference each other to produce relative positional dependencies (indicated with the ID in square brackets [XY]). When a condition passes its check, it usually yields just one location that other conditions can reference. An exception to this are structure conditions with exactly one required instance. In this case, each found structure occurence is examined separately instead. On the other hand, a condition that checks for a structure cluster, will average the position of all occurences and yield a single position.&lt;/p&gt;&lt;p&gt;Standard biome conditions yield the center of the testing area as they evaluate the area as a whole. To locate the position of a given biome you can use the designated &lt;b&gt;locate&lt;/b&gt; filters, or use a spiral iterator to scan an area with a localized condition.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="242"/>
+        <location filename="../../src/mainwindow.cpp" line="243"/>
         <source>Seed generator (48-bit)</source>
         <translation>Seedgenerator (48-bit)</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="245"/>
+        <location filename="../../src/mainwindow.cpp" line="246"/>
         <source>Help: Seed generator</source>
         <translation>Hilfe: Seedgenerator</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="246"/>
+        <location filename="../../src/mainwindow.cpp" line="247"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;For some searches, the 48-bit structure seed candidates can be generated without searching, which can vastly reduce the search space that has to be checked.&lt;/p&gt;&lt;p&gt;The generator mode &lt;b&gt;Auto&lt;/b&gt; is recommended for general use, which automatically selects suitable options based on the conditions list.&lt;/p&gt;&lt;p&gt;The &lt;b&gt;Quad-feature&lt;/b&gt; mode produces candidates for quad&amp;#8209;structures that have a uniform distribution of region&amp;#8209;size=32 and chunk&amp;#8209;gap=8, such as swamp huts.&lt;/p&gt;&lt;p&gt;A perfect &lt;b&gt;Quad-monument&lt;/b&gt; structure constellation does not actually exist, but some extremely rare structure seed bases get close, with over 90&amp;#37; of the area within 128 blocks. The generator uses a precomputed list of these seed bases.&lt;/p&gt;&lt;p&gt;Using a &lt;b&gt;Seed list&lt;/b&gt; you can provide a custom set of 48-bit candidates. Optionally, a salt value can be added and the seeds can be region transposed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="270"/>
+        <location filename="../../src/mainwindow.cpp" line="271"/>
         <source>Matching seeds</source>
         <translation>Passende Seeds</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="276"/>
+        <location filename="../../src/mainwindow.cpp" line="277"/>
         <source>Help: Matching seeds</source>
         <translation>Hilfe: Passende Seeds</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="277"/>
+        <location filename="../../src/mainwindow.cpp" line="278"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The list of seeds acts as a buffer onto which suitable seeds are added when they are found. You can also copy the seed list, or paste seeds into the list. Selecting a seed will open it in the map view.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="336"/>
+        <location filename="../../src/mainwindow.cpp" line="337"/>
         <source>Show %1</source>
         <translation>%1 anzeigen</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="580"/>
+        <location filename="../../src/mainwindow.cpp" line="574"/>
         <source>Failed to open file:
 &quot;%1&quot;</source>
         <translation>Datei konnte nicht geöffnet werden:
 &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="822"/>
+        <location filename="../../src/mainwindow.cpp" line="816"/>
         <source>text</source>
         <comment>Seed input type</comment>
         <translatorcomment>Seed-Eingabetyp</translatorcomment>
         <translation>Text</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="824"/>
+        <location filename="../../src/mainwindow.cpp" line="818"/>
         <source>random</source>
         <comment>Seed input type</comment>
         <translatorcomment>Seed-Eingabetyp</translatorcomment>
         <translation>zufällig</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="838"/>
+        <location filename="../../src/mainwindow.cpp" line="832"/>
         <source>Save progress</source>
         <translation>Vortschritt speichern</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="837"/>
-        <location filename="../../src/mainwindow.cpp" line="850"/>
+        <location filename="../../src/mainwindow.cpp" line="831"/>
+        <location filename="../../src/mainwindow.cpp" line="844"/>
         <source>Session files (*.session *.txt);;Any files (*)</source>
         <translation>Sitzungsdateien (*.session *.txt);;Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="860"/>
+        <location filename="../../src/mainwindow.cpp" line="854"/>
         <source>Load progress</source>
         <translation>Vortschritt laden</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="1012"/>
+        <location filename="../../src/mainwindow.cpp" line="1006"/>
         <source>Save screenshot</source>
         <translation>Screenshot speichern</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="1011"/>
+        <location filename="../../src/mainwindow.cpp" line="1005"/>
         <source>Images (*.png *.jpg *.ppm)</source>
         <translation>Bilder (*.png *.jpg *.ppm)</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="1033"/>
+        <location filename="../../src/mainwindow.cpp" line="1027"/>
         <source>Redock map</source>
         <translation>Karte andocken</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="1182"/>
+        <location filename="../../src/mainwindow.cpp" line="1176"/>
         <source>The application will need to be restarted before all changes can take effect.</source>
         <translation>Die Anwendung muss neugestartet werden um alle Änderungen wirksam zu machen.</translation>
     </message>
@@ -4003,47 +4018,47 @@ Trozdem fortfahren?</translation>
 <context>
     <name>Map</name>
     <message>
-        <location filename="../../src/config.cpp" line="142"/>
+        <location filename="../../src/config.cpp" line="158"/>
         <source>Grid</source>
         <translation>Raster</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="143"/>
+        <location filename="../../src/config.cpp" line="159"/>
         <source>Slime Chunks</source>
         <translation>Schleim-Chunks</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="144"/>
+        <location filename="../../src/config.cpp" line="160"/>
         <source>Desert Pyramid</source>
         <translation>Wüstentempel</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="145"/>
+        <location filename="../../src/config.cpp" line="161"/>
         <source>Jungle Temple</source>
         <translation>Dschungeltempel</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="146"/>
+        <location filename="../../src/config.cpp" line="162"/>
         <source>Swamp Hut</source>
         <translation>Sumpfhütten</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="147"/>
+        <location filename="../../src/config.cpp" line="163"/>
         <source>Igloo</source>
         <translation>Iglu</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="148"/>
+        <location filename="../../src/config.cpp" line="164"/>
         <source>Village</source>
         <translation>Dorf</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="149"/>
+        <location filename="../../src/config.cpp" line="165"/>
         <source>Woodland Mansion</source>
         <translation>Waldanwesen</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="150"/>
+        <location filename="../../src/config.cpp" line="166"/>
         <source>Ocean Monument</source>
         <translation>Ozeanmonumente</translation>
     </message>
@@ -4052,92 +4067,97 @@ Trozdem fortfahren?</translation>
         <translation type="vanished">Ozeanruinen</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="151"/>
+        <location filename="../../src/config.cpp" line="167"/>
         <source>Ocean Ruin</source>
         <translation>Ozeanruine</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="152"/>
+        <location filename="../../src/config.cpp" line="168"/>
         <source>Shipwreck</source>
         <translation>Schiffswrack</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="153"/>
+        <location filename="../../src/config.cpp" line="169"/>
         <source>Buried Treasure</source>
         <translation>Vergrabene Schätze</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="154"/>
+        <location filename="../../src/config.cpp" line="170"/>
         <source>Mineshaft</source>
         <translation>Minen</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="155"/>
+        <location filename="../../src/config.cpp" line="171"/>
         <source>Desert Well</source>
         <translation>Wüstenbrunnen</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="156"/>
+        <location filename="../../src/config.cpp" line="172"/>
         <source>Geode</source>
         <translation>Geode</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="157"/>
+        <location filename="../../src/config.cpp" line="173"/>
         <source>Pillager Outpost</source>
         <translation>Plünderer-Aßenposten</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="158"/>
+        <location filename="../../src/config.cpp" line="174"/>
         <source>Ancient City</source>
         <translation>Antike Städte</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="159"/>
+        <location filename="../../src/config.cpp" line="175"/>
         <source>Trail Ruins</source>
         <translation>Pfadruine</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="160"/>
+        <location filename="../../src/config.cpp" line="176"/>
         <source>Trial Chambers</source>
         <translation>Prüfungskammern</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="161"/>
+        <location filename="../../src/config.cpp" line="177"/>
+        <source>Abandoned Camp</source>
+        <translation>Verlassenes Lager</translation>
+    </message>
+    <message>
+        <location filename="../../src/config.cpp" line="178"/>
         <source>Ruined Portal</source>
         <translation>Portalruinen</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="162"/>
+        <location filename="../../src/config.cpp" line="179"/>
         <source>Ruined Portal (Nether)</source>
         <translation>Portalruinen (Nether)</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="163"/>
+        <location filename="../../src/config.cpp" line="180"/>
         <source>Spawn</source>
         <translation>Spawnpoint</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="164"/>
+        <location filename="../../src/config.cpp" line="181"/>
         <source>Stronghold</source>
         <translation>Festung</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="165"/>
+        <location filename="../../src/config.cpp" line="182"/>
         <source>Nether Fortress</source>
         <translation>Netherfestungen</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="166"/>
+        <location filename="../../src/config.cpp" line="183"/>
         <source>Bastion Remnant</source>
         <translation>Basionsruinen</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="167"/>
+        <location filename="../../src/config.cpp" line="184"/>
         <source>End City</source>
         <translation>Endsiedlungen</translation>
     </message>
     <message>
-        <location filename="../../src/config.cpp" line="168"/>
+        <location filename="../../src/config.cpp" line="185"/>
         <source>End Gateway</source>
         <translation>Endtransitportale</translation>
     </message>
@@ -4393,7 +4413,7 @@ gespeichert und weitere Suchen werden schneller starten.</translation>
 &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../src/mainwindow.cpp" line="593"/>
+        <location filename="../../src/mainwindow.cpp" line="587"/>
         <source>Failed to open session file:
 &quot;%1&quot;</source>
         <translation>Sitzung konnte nicht geöffnet werden:
@@ -4704,17 +4724,17 @@ Weiter auf den Stop der Threads warten?</numerusform>
 <context>
     <name>SeedTableModel</name>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="54"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="57"/>
         <source>seed</source>
         <translation>Seed</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="56"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="59"/>
         <source>top 16</source>
         <translation>obere 16</translation>
     </message>
     <message>
-        <location filename="../../src/formsearchcontrol.cpp" line="58"/>
+        <location filename="../../src/formsearchcontrol.cpp" line="61"/>
         <source>lower 48 bit</source>
         <translation>untere 48 Bit</translation>
     </message>
@@ -5004,7 +5024,7 @@ Weiter auf den Stop der Threads warten?</numerusform>
     </message>
     <message>
         <location filename="../../src/tablocations.ui" line="24"/>
-        <location filename="../../src/tablocations.cpp" line="223"/>
+        <location filename="../../src/tablocations.cpp" line="225"/>
         <source>Idle</source>
         <translation>Bereit</translation>
     </message>
@@ -5035,37 +5055,37 @@ Weiter auf den Stop der Threads warten?</numerusform>
     </message>
     <message>
         <location filename="../../src/tablocations.ui" line="74"/>
-        <location filename="../../src/tablocations.cpp" line="222"/>
+        <location filename="../../src/tablocations.cpp" line="224"/>
         <source>Analyze</source>
         <translation>Analysieren</translation>
     </message>
     <message>
         <location filename="../../src/tablocations.ui" line="117"/>
-        <location filename="../../src/tablocations.cpp" line="504"/>
+        <location filename="../../src/tablocations.cpp" line="506"/>
         <source>id</source>
         <translation>ID</translation>
     </message>
     <message>
         <location filename="../../src/tablocations.ui" line="122"/>
-        <location filename="../../src/tablocations.cpp" line="504"/>
+        <location filename="../../src/tablocations.cpp" line="506"/>
         <source>seed/condition</source>
         <translation>Seed/Bedingung</translation>
     </message>
     <message>
         <location filename="../../src/tablocations.ui" line="132"/>
-        <location filename="../../src/tablocations.cpp" line="504"/>
+        <location filename="../../src/tablocations.cpp" line="506"/>
         <source>x</source>
         <translation>X</translation>
     </message>
     <message>
         <location filename="../../src/tablocations.ui" line="142"/>
-        <location filename="../../src/tablocations.cpp" line="504"/>
+        <location filename="../../src/tablocations.cpp" line="506"/>
         <source>z</source>
         <translation>Z</translation>
     </message>
     <message>
         <location filename="../../src/tablocations.ui" line="152"/>
-        <location filename="../../src/tablocations.cpp" line="504"/>
+        <location filename="../../src/tablocations.cpp" line="506"/>
         <source>distance</source>
         <translation>Distanz</translation>
     </message>
@@ -5105,37 +5125,37 @@ Weiter auf den Stop der Threads warten?</numerusform>
         <translation>Aus der Ergebnis Seedliste</translation>
     </message>
     <message>
-        <location filename="../../src/tablocations.cpp" line="134"/>
+        <location filename="../../src/tablocations.cpp" line="136"/>
         <source>Lattice points in radial order</source>
         <translation>Gitterpunkte in radialer Reihenfolge</translation>
     </message>
     <message>
-        <location filename="../../src/tablocations.cpp" line="135"/>
+        <location filename="../../src/tablocations.cpp" line="137"/>
         <source>Square spiral</source>
         <translation>Quadratische Spirale</translation>
     </message>
     <message>
-        <location filename="../../src/tablocations.cpp" line="136"/>
+        <location filename="../../src/tablocations.cpp" line="138"/>
         <source>Random Gaussian samples</source>
         <translation>Aus einer Gaußische Verteilung</translation>
     </message>
     <message>
-        <location filename="../../src/tablocations.cpp" line="402"/>
+        <location filename="../../src/tablocations.cpp" line="404"/>
         <source>Stop</source>
         <translation>Stop</translation>
     </message>
     <message>
-        <location filename="../../src/tablocations.cpp" line="532"/>
+        <location filename="../../src/tablocations.cpp" line="534"/>
         <source>Text files (*.txt *csv);;Any files (*)</source>
         <translation>Textdateien (*.txt *csv);;Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../../src/tablocations.cpp" line="532"/>
+        <location filename="../../src/tablocations.cpp" line="534"/>
         <source>Export locations</source>
         <translation>Standorte exportieren</translation>
     </message>
     <message>
-        <location filename="../../src/tablocations.cpp" line="542"/>
+        <location filename="../../src/tablocations.cpp" line="544"/>
         <source>Failed to open file for export:
 &quot;%1&quot;</source>
         <translation>Exportdatei konnte nicht geöffnet werden:
@@ -5176,7 +5196,7 @@ Weiter auf den Stop der Threads warten?</numerusform>
     </message>
     <message>
         <location filename="../../src/tabstructures.ui" line="58"/>
-        <location filename="../../src/tabstructures.cpp" line="359"/>
+        <location filename="../../src/tabstructures.cpp" line="354"/>
         <source>Analyze</source>
         <translation>Analyse</translation>
     </message>
@@ -5203,15 +5223,15 @@ Weiter auf den Stop der Threads warten?</numerusform>
     <message>
         <location filename="../../src/tabstructures.ui" line="123"/>
         <location filename="../../src/tabstructures.ui" line="193"/>
-        <location filename="../../src/tabstructures.cpp" line="517"/>
-        <location filename="../../src/tabstructures.cpp" line="558"/>
-        <location filename="../../src/tabstructures.cpp" line="584"/>
+        <location filename="../../src/tabstructures.cpp" line="512"/>
+        <location filename="../../src/tabstructures.cpp" line="553"/>
+        <location filename="../../src/tabstructures.cpp" line="579"/>
         <source>seed</source>
         <translation>Seed</translation>
     </message>
     <message>
         <location filename="../../src/tabstructures.ui" line="128"/>
-        <location filename="../../src/tabstructures.cpp" line="517"/>
+        <location filename="../../src/tabstructures.cpp" line="512"/>
         <source>structure</source>
         <translation>Struktur</translation>
     </message>
@@ -5223,22 +5243,22 @@ Weiter auf den Stop der Threads warten?</numerusform>
     <message>
         <location filename="../../src/tabstructures.ui" line="138"/>
         <location filename="../../src/tabstructures.ui" line="208"/>
-        <location filename="../../src/tabstructures.cpp" line="517"/>
-        <location filename="../../src/tabstructures.cpp" line="584"/>
+        <location filename="../../src/tabstructures.cpp" line="512"/>
+        <location filename="../../src/tabstructures.cpp" line="579"/>
         <source>x</source>
         <translation>X</translation>
     </message>
     <message>
         <location filename="../../src/tabstructures.ui" line="143"/>
         <location filename="../../src/tabstructures.ui" line="213"/>
-        <location filename="../../src/tabstructures.cpp" line="517"/>
-        <location filename="../../src/tabstructures.cpp" line="584"/>
+        <location filename="../../src/tabstructures.cpp" line="512"/>
+        <location filename="../../src/tabstructures.cpp" line="579"/>
         <source>z</source>
         <translation>Z</translation>
     </message>
     <message>
         <location filename="../../src/tabstructures.ui" line="148"/>
-        <location filename="../../src/tabstructures.cpp" line="517"/>
+        <location filename="../../src/tabstructures.cpp" line="512"/>
         <source>details</source>
         <translation>Details</translation>
     </message>
@@ -5249,25 +5269,25 @@ Weiter auf den Stop der Threads warten?</numerusform>
     </message>
     <message>
         <location filename="../../src/tabstructures.ui" line="198"/>
-        <location filename="../../src/tabstructures.cpp" line="584"/>
+        <location filename="../../src/tabstructures.cpp" line="579"/>
         <source>type</source>
         <translation>Typ</translation>
     </message>
     <message>
         <location filename="../../src/tabstructures.ui" line="203"/>
-        <location filename="../../src/tabstructures.cpp" line="584"/>
+        <location filename="../../src/tabstructures.cpp" line="579"/>
         <source>distance</source>
         <translation>Distanz</translation>
     </message>
     <message>
         <location filename="../../src/tabstructures.ui" line="218"/>
-        <location filename="../../src/tabstructures.cpp" line="584"/>
+        <location filename="../../src/tabstructures.cpp" line="579"/>
         <source>radius</source>
         <translation>Radius</translation>
     </message>
     <message>
         <location filename="../../src/tabstructures.ui" line="223"/>
-        <location filename="../../src/tabstructures.cpp" line="584"/>
+        <location filename="../../src/tabstructures.cpp" line="579"/>
         <source>spawn area</source>
         <translation>Spawnbereich</translation>
     </message>
@@ -5321,23 +5341,23 @@ Weiter auf den Stop der Threads warten?</numerusform>
         <translation>Sichtbarer Bereich</translation>
     </message>
     <message>
-        <location filename="../../src/tabstructures.cpp" line="389"/>
-        <location filename="../../src/tabstructures.cpp" line="485"/>
+        <location filename="../../src/tabstructures.cpp" line="384"/>
+        <location filename="../../src/tabstructures.cpp" line="480"/>
         <source>Stop</source>
         <translation>Stop</translation>
     </message>
     <message>
-        <location filename="../../src/tabstructures.cpp" line="613"/>
+        <location filename="../../src/tabstructures.cpp" line="608"/>
         <source>Export structure analysis</source>
         <translation>Export der Strukturanalyse</translation>
     </message>
     <message>
-        <location filename="../../src/tabstructures.cpp" line="613"/>
+        <location filename="../../src/tabstructures.cpp" line="608"/>
         <source>Text files (*.txt *csv);;Any files (*)</source>
         <translation>Textdateien (*.txt *csv);;Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../../src/tabstructures.cpp" line="623"/>
+        <location filename="../../src/tabstructures.cpp" line="618"/>
         <source>Failed to open file for export:
 &quot;%1&quot;</source>
         <translation></translation>

@@ -18,6 +18,7 @@
 #include <QWidget>
 
 #include <atomic>
+#include <functional>
 
 #include "mapview.h"
 #include "formconditions.h"
@@ -48,6 +49,7 @@ public:
 
     bool loadTranslation(QString lang);
 
+    static void addCudaScanMenu(QMenu *menu, const std::function<void()> &refreshMap);
     QAction *addMapAction(int opt);
     QAction *addMapAction(QString rcbase, QString tip);
 
