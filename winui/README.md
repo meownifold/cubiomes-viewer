@@ -8,14 +8,14 @@ Windows x64 桌面版，使用仓库中的 cubiomes 生成 Minecraft Java 版地
 
 ## 通过配置适配新版本
 
-1. 复制 [版本复用示例](Profiles/examples/compatible-version.json)，填写新版本的 `id`、`displayName` 和已验证兼容的 `generatorVersion`。
-2. 如果现代主世界的噪声参数变化，在 [噪声参数示例](Profiles/examples/noise-parameters.json) 的基础上修改资源名、起始八度和振幅。群系的气候区间及配色见 [群系规则示例](Profiles/examples/biome-overrides.json)。
-3. 如果更新的是整张群系参数表，可用 [26.3 群系表示例](Profiles/examples/map-26.3-from-26.2.json)。它从 26.2 生成器取得气候值，再按 26.3 的外部数据表查找群系。复制该示例时一起复制相邻的 `tables` 目录。
+1. 复制 [版本复用示例](../components/cubiomes-profile/examples/compatible-version.json)，填写新版本的 `id`、`displayName` 和已验证兼容的 `generatorVersion`。
+2. 如果现代主世界的噪声参数变化，在 [噪声参数示例](../components/cubiomes-profile/examples/noise-parameters.json) 的基础上修改资源名、起始八度和振幅。群系的气候区间及配色见 [群系规则示例](../components/cubiomes-profile/examples/biome-overrides.json)。
+3. 如果更新的是整张群系参数表，可用 [26.3 群系表示例](../components/cubiomes-profile/examples/map-26.3-from-26.2.json)。它从 26.2 生成器取得气候值，再按 26.3 的外部数据表查找群系。复制该示例时一起复制相邻的 `tables` 目录。
 4. 在地图设置的配置菜单中打开 JSON，也可以把配置放在 `%LOCALAPPDATA%\CubiomesViewer\Profiles\` 并重载。选择配置后，地图、方块查询、群系统计和种子搜索都会使用同一份配置。
 
-新版本的结构放置需要单独验证。自定义配置默认关闭结构查询。修改噪声或群系分配后，旧版结构算法对群系及地形的判断也可能改变。[完整配置说明](Profiles/README.md)
+新版本的结构放置需要单独验证。自定义配置默认关闭结构查询。修改噪声或群系分配后，旧版结构算法对群系及地形的判断也可能改变。[完整配置说明](../components/cubiomes-profile/PROFILES.md)
 
-WinUI 构建修正了随仓库提供的 26.2 群系表中的两个越界子节点索引。CMake 在构建目录生成修正后的表，回归测试检查整张表的节点和区间。
+所用 cubiomes 子模块已修正 26.2 群系表中的两个越界子节点索引。回归测试检查整张表的节点和区间。
 
 ## 地图和搜索
 
@@ -40,6 +40,6 @@ dotnet publish winui/CubiomesViewer.csproj -c Release -r win-x64 --self-containe
 cmake -S winui/native -B build/winui-native -G Ninja -DCMAKE_C_COMPILER=gcc -DCMAKE_BUILD_TYPE=Release -DCV_BUILD_TESTS=ON
 cmake --build build/winui-native
 ctest --test-dir build/winui-native --output-on-failure
-dotnet run --project winui/Profiles/tests/ProfileChecks.csproj
+dotnet run --project components/cubiomes-profile/tests/ProfileChecks.csproj
 dotnet run --project winui/tests/MapChecks.csproj -- build/WinUI3
 ```

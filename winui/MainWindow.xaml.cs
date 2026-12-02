@@ -8,7 +8,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using CubiomesViewer.WinUI.Profiles;
+using Cubiomes.Profile;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -139,6 +139,9 @@ public sealed partial class MainWindow : Window
     private void ReloadProfiles(object sender, RoutedEventArgs e) =>
         LoadProfiles((ProfileBox.SelectedItem as VersionProfile)?.Id);
 
+    private static string DefaultProfileDirectory => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CubiomesViewer", "Profiles");
+
     private void LoadProfiles(string? preferredId, ProfileSelection? candidate = null)
     {
         _changingLists = true;
@@ -147,7 +150,7 @@ public sealed partial class MainWindow : Window
             var source = candidate ?? _selection;
             var catalog = source.SingleFile && source.Path != null
                 ? ProfileCatalog.LoadFile(NativeMap.Versions, source.Path)
-                : ProfileCatalog.Load(NativeMap.Versions, source.Path);
+                : ProfileCatalog.Load(NativeMap.Versions, source.Path ?? DefaultProfileDirectory, createDirectory: source.Path == null);
             if (candidate is { SingleFile: true } && catalog.Diagnostics.Count != 0)
             {
                 ShowMessage("配置文件无效", string.Join(Environment.NewLine, catalog.Diagnostics));
@@ -196,7 +199,7 @@ public sealed partial class MainWindow : Window
             ProfileDetails.Text = profile.IsCustom
                 ? $"自定义配置 · 生成器 {profile.GeneratorVersion}"
                 : $"内置生成器 {profile.GeneratorVersion}";
-            ToolTipService.SetToolTip(ProfileDetails, _selection.Path ?? ProfileCatalog.UserDirectory);
+            ToolTipService.SetToolTip(ProfileDetails, _selection.Path ?? DefaultProfileDirectory);
             UpdateLayers();
             _selection = _selection with { ProfileId = profile.Id };
             SaveSelection();

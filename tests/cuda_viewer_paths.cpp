@@ -3,7 +3,7 @@
 #include "src/world.h"
 #include "src/mainwindow.h"
 #include "src/util.h"
-#include "src/viewercuda.h"
+#include "viewercuda.h"
 #include "cubiomes/util.h"
 #include <QCoreApplication>
 #include <QApplication>

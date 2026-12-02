@@ -5,6 +5,7 @@
 #-------------------------------------------------
 
 QT += core widgets
+CONFIG += c++17
 
 # uncomment to override the profile compiler
 #QMAKE_CC = clang
@@ -21,11 +22,7 @@ QMAKE_CXXFLAGS          = $$QMAKE_CFLAGS
 
 !win32-msvc*: {
     QMAKE_CXXFLAGS_RELEASE  *= -O3 -g3
-    greaterThan(QT_MAJOR_VERSION, 5) {
-        QMAKE_CXXFLAGS += -std=gnu++17
-    } else {
-        QMAKE_CXXFLAGS += -std=gnu++11
-    }
+    QMAKE_CXXFLAGS += -std=gnu++17
 }
 macx {
     QMAKE_CXXFLAGS += -include arm_acle.h
@@ -84,7 +81,10 @@ CONFIG(debug, debug|release): {
 # across additional source files. Keeping the sources in this qmake target also
 # ensures that the Qt kit and cubiomes always use the same compiler.
 CUPATH              = $$PWD/cubiomes
-INCLUDEPATH         += $$CUPATH
+CUDA_BACKEND        = $$PWD/components/cubiomes-cuda/src
+!exists($$CUDA_BACKEND/viewercuda.h): error("Initialize the cubiomes-cuda submodule before building.")
+INCLUDEPATH         += $$CUPATH $$CUDA_BACKEND
+linux:!android: LIBS += -ldl
 SOURCES             += \
     $$CUPATH/noise.c \
     $$CUPATH/biomes.c \
@@ -144,8 +144,8 @@ SOURCES += \
         src/aboutdialog.cpp \
         src/biomecolordialog.cpp \
         src/conditiondialog.cpp \
-        src/cuda_biomes.cpp \
-        src/cuda_biometree.cpp \
+        $$CUDA_BACKEND/cuda_biomes.cpp \
+        $$CUDA_BACKEND/cuda_biometree.cpp \
         src/config.cpp \
         src/configdialog.cpp \
         src/extgendialog.cpp \
@@ -172,7 +172,7 @@ SOURCES += \
         src/mainwindow.cpp \
         src/main.cpp \
         src/util.cpp \
-        src/viewercuda.cpp \
+        $$CUDA_BACKEND/viewercuda.cpp \
         src/widgets.cpp \
         src/world.cpp
 
@@ -214,8 +214,8 @@ HEADERS += \
         src/aboutdialog.h \
         src/biomecolordialog.h \
         src/conditiondialog.h \
-        src/cuda_biomes.h \
-        src/cuda_biometree.h \
+        $$CUDA_BACKEND/cuda_biomes.h \
+        $$CUDA_BACKEND/cuda_biometree.h \
         src/config.h \
         src/configdialog.h \
         src/extgendialog.h \
@@ -243,7 +243,7 @@ HEADERS += \
         src/tabstructures.h \
         src/mainwindow.h \
         src/util.h \
-        src/viewercuda.h \
+        $$CUDA_BACKEND/viewercuda.h \
         src/widgets.h \
         src/world.h
 
@@ -298,8 +298,8 @@ with_dbus: {
 
 # The CUDA driver is loaded by the viewer only on request. The optional
 # device-only build produces a separate PTX module beside the executable.
-CUDA_KERNEL = $$PWD/src/viewer_scan.cu
-CUDA_HEADERS = $$PWD/src/cuda_biomes.cuh $$PWD/src/cuda_structures.cuh $$PWD/src/cuda_voronoi.cuh $$PWD/src/cuda_climate.cuh $$PWD/src/cuda_overworld.cuh $$PWD/src/cuda_checked.cuh
+CUDA_KERNEL = $$CUDA_BACKEND/viewer_scan.cu
+CUDA_HEADERS = $$CUDA_BACKEND/cuda_biomes.cuh $$CUDA_BACKEND/cuda_structures.cuh $$CUDA_BACKEND/cuda_voronoi.cuh $$CUDA_BACKEND/cuda_climate.cuh $$CUDA_BACKEND/cuda_overworld.cuh $$CUDA_BACKEND/cuda_checked.cuh
 DISTFILES += $$CUDA_KERNEL $$CUDA_HEADERS
 with_cuda {
     isEmpty(NVCC): NVCC = nvcc

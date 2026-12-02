@@ -4,7 +4,9 @@ Cubiomes Viewer is a Qt5 application and requires:
 * Qt5.9 or newer
 * GNU C++ compiler (GCC or Clang).
 
-The cubiomes library is included as a submodule to this repository.
+The cubiomes generator and the standalone profile and CUDA components are pinned
+as submodules. The Qt build compiles the CUDA host sources against the same
+cubiomes objects as the viewer, including its structure configuration callbacks.
 
 
 ## The Compiler
@@ -130,7 +132,7 @@ the following from the repository root and copy the result next to the viewer.
 Keep multiply and add separate to reproduce cubiomes' noise and spline calculations.
 
 ```sh
-nvcc --ptx --std=c++14 --fmad=false --gpu-architecture=compute_75 src/viewer_scan.cu -o viewer-scan.ptx
+nvcc --ptx --std=c++14 --fmad=false --gpu-architecture=compute_75 components/cubiomes-cuda/src/viewer_scan.cu -o viewer-scan.ptx
 ```
 
 Launch the viewer with `--cuda` to opt in, or check **Edit → Use CUDA for scans**

@@ -1,13 +1,14 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
 using CubiomesViewer.WinUI;
-using CubiomesViewer.WinUI.Profiles;
+using Cubiomes.Profile;
 
 if (args.Length != 1) throw new ArgumentException("Pass the directory of a published Windows x64 viewer.");
 var root = Path.GetFullPath(args[0]);
-var dll = Path.Combine(root, "CubiomesNative.dll");
-NativeLibrary.SetDllImportResolver(Assembly.GetExecutingAssembly(), (name, _, _) =>
-    name == "CubiomesNative" ? NativeLibrary.Load(dll) : IntPtr.Zero);
+var dll = Path.Combine(root, "CubiomesProfile.dll");
+foreach (var assembly in new[] { Assembly.GetExecutingAssembly(), typeof(ProfileGenerator).Assembly })
+    NativeLibrary.SetDllImportResolver(assembly, (name, _, _) =>
+        name == "CubiomesProfile" ? NativeLibrary.Load(dll) : IntPtr.Zero);
 var catalog = ProfileCatalog.Load(NativeMap.Versions, Path.Combine(root, "Profiles", "examples"));
 Check(catalog.Diagnostics.Count == 0, string.Join(Environment.NewLine, catalog.Diagnostics));
 

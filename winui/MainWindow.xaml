@@ -3,7 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:CubiomesViewer.WinUI"
-    xmlns:profiles="using:CubiomesViewer.WinUI.Profiles"
+    xmlns:profiles="using:Cubiomes.Profile"
     Title="Cubiomes Viewer · 种子地图">
     <Grid x:Name="Layout" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
           Loaded="WindowLoaded" SizeChanged="LayoutSizeChanged">

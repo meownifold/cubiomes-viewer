@@ -1,6 +1,6 @@
 // End-to-end benchmark of the viewer's CPU and CUDA biome tile paths.
 // Use --compare-precision to time all three modes in six balanced orders.
-#include "src/viewercuda.h"
+#include "viewercuda.h"
 #include "src/spawnbiomes.h"
 #include "cubiomes/util.h"
 #include <QCoreApplication>

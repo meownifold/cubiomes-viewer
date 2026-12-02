@@ -8,6 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\NativeMap.cs" />
-    <Compile Include="..\Profiles\*.cs" />
+    <ProjectReference Include="..\..\components\cubiomes-profile\managed\Cubiomes.Profile.csproj" />
   </ItemGroup>
 </Project>

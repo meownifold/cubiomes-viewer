@@ -1,8 +1,0 @@
-{
-  "schemaVersion": 1,
-  "id": "26.3-biome-table",
-  "displayName": "26.3 群系表（26.2 噪声）",
-  "generatorVersion": "26.2",
-  "dimensions": ["overworld"],
-  "biomeTable": "tables/btree263.json"
-}

@@ -15,16 +15,18 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <DefaultItemExcludes>$(DefaultItemExcludes);Profiles\tests\**;tests\**</DefaultItemExcludes>
+    <ProfileRoot>$(MSBuildProjectDirectory)\..\components\cubiomes-profile</ProfileRoot>
     <NativeBuildDir>$(MSBuildProjectDirectory)\obj\native-x64-$(Configuration)</NativeBuildDir>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.5.1" />
-    <Content Include="Profiles\examples\**\*.json" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="Profiles\README.md" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="Profiles\tools\export_biome_table.py" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="$(ProfileRoot)\managed\Cubiomes.Profile.csproj" />
+    <Content Include="$(ProfileRoot)\examples\**\*" Link="Profiles\examples\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(ProfileRoot)\PROFILES.md" Link="Profiles\README.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(ProfileRoot)\tools\export_biome_table.py" Link="Profiles\tools\export_biome_table.py" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\LICENSE" Link="licenses\viewer.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\cubiomes\LICENSE" Link="licenses\cubiomes.txt" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="$(NativeBuildDir)\CubiomesNative.dll" Link="CubiomesNative.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(NativeBuildDir)\CubiomesProfile.dll" Link="CubiomesProfile.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="BuildCubiomes" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
     <Exec Command="cmake -S &quot;$(MSBuildProjectDirectory)\native&quot; -B &quot;$(NativeBuildDir)&quot; -G Ninja -DCMAKE_C_COMPILER=gcc -DCMAKE_BUILD_TYPE=Release" />
