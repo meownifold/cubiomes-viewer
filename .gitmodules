@@ -1,9 +1,9 @@
 [submodule "cubiomes"]
 	path = cubiomes
 	url = https://github.com/meownifold/cubiomes.git
-[submodule "components/cubiomes-profile"]
-	path = components/cubiomes-profile
-	url = https://github.com/meownifold/cubiomes-profile.git
+[submodule "components/cubiomes-p"]
+	path = components/cubiomes-p
+	url = https://github.com/meownifold/cubiomes-p.git
 [submodule "components/cubiomes-cuda"]
 	path = components/cubiomes-cuda
 	url = https://github.com/meownifold/cubiomes-cuda.git

@@ -15,7 +15,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <DefaultItemExcludes>$(DefaultItemExcludes);Profiles\tests\**;tests\**</DefaultItemExcludes>
-    <ProfileRoot>$(MSBuildProjectDirectory)\..\components\cubiomes-profile</ProfileRoot>
+    <ProfileRoot>$(MSBuildProjectDirectory)\..\components\cubiomes-p</ProfileRoot>
     <NativeBuildDir>$(MSBuildProjectDirectory)\obj\native-x64-$(Configuration)</NativeBuildDir>
   </PropertyGroup>
   <ItemGroup>

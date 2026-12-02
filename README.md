@@ -33,7 +33,7 @@ Build instructions can be found in the [buildguide](buildguide.md).
 | Project | Role |
 | --- | --- |
 | Cubiomes Viewer (this repository) | Qt and WinUI 3 applications, map interaction, search conditions and the spawn-biome CLI |
-| [cubiomes-profile](https://github.com/meownifold/cubiomes-profile) | Standalone CPU version profiles, JSON examples and profile-aware biome queries |
+| [cubiomes-p](https://github.com/meownifold/cubiomes-p) | Standalone CPU version profiles, JSON examples and profile-aware biome queries |
 | [cubiomes-cuda](https://github.com/meownifold/cubiomes-cuda) | Standalone GPU batch queries for supported biome and structure scans |
 
 Clone with `--recurse-submodules` to get the revisions used by the applications.
@@ -53,7 +53,7 @@ surface height and scanning a file of seeds.
 The [CPU-based WinUI 3 desktop viewer](winui/README.md) uses the cubiomes sources from
 this checkout. It can load version profiles at runtime, including custom
 noise parameters and climate-to-biome mappings. See the
-[JSON profile reference](https://github.com/meownifold/cubiomes-profile/blob/main/PROFILES.md) for examples.
+[JSON profile reference](https://github.com/meownifold/cubiomes-p/blob/main/PROFILES.md) for examples.
 
 
 ## Basic feature overview
@@ -127,7 +127,7 @@ The main code is under the GPLv3, see [LICENSE](LICENSE), while other
 components are released under their respective author licenses:
 
 - Biome and structure generation from cubiomes, licensed under MIT.
-- The exported CPU profile biome table retains the [cubiomes MIT notice](https://github.com/meownifold/cubiomes-profile/blob/main/examples/tables/LICENSE).
+- The exported CPU profile biome table retains the [cubiomes MIT notice](https://github.com/meownifold/cubiomes-p/blob/main/examples/tables/LICENSE).
 - Cross platform [Qt](https://www.qt.io/licensing) GUI toolkit, available under (L)GPLv3.
 - Dark Qt theme derived from [QDarkStyleSheet](https://github.com/ColinDuquesnoy/QDarkStyleSheet), licensed under MIT.
 - Biome colors and icons are inspired by [Amidst](https://github.com/toolbox4minecraft/amidst), licensed under GPLv3.
